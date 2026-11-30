@@ -1,43 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><base href="/jackie_aichi/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Necklaces — Jacquie Aiche</title>
-  <meta name="description" content="Every necklace from Jacquie Aiche, suspended in a white room. Drag to turn.">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23191919' stroke-width='1.2'/%3E%3C/svg%3E">
+  <meta name="description" content="Every necklace from Jacquie Aiche, suspended in a white room. Drag to turn, filter by stone, and save a shortlist.">
+  <link rel="canonical" href="https://senseistudios.com/jackie_aichi/">
+  <meta property="og:title" content="Necklaces — Jacquie Aiche">
+  <meta property="og:description" content="Every necklace from Jacquie Aiche, suspended in a white room.">
+  <meta property="og:image" content="https://jacquie-aiche.timelapseearth.workers.dev/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senseistudios.com/jackie_aichi/">
+  <meta property="og:site_name" content="Jacquie Aiche">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jacquie-aiche.timelapseearth.workers.dev/og.jpg">
+  <meta name="theme-color" content="#fdfdfc">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <filter id="bloom" x="-180%" y="-180%" width="460%" height="460%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="56" result="b"></feGaussianBlur>
-      <feComponentTransfer in="b" result="soft">
-        <feFuncA type="linear" slope="0.7"></feFuncA>
-      </feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22" result="b"></feGaussianBlur>
       <feFlood flood-color="#ffffff" flood-opacity="1" result="f"></feFlood>
-      <feComposite in="f" in2="soft" operator="in"></feComposite>
+      <feComposite in="f" in2="b" operator="in"></feComposite>
     </filter>
   </svg>
   <a class="skip" href="#stage">Skip to the necklaces</a>
 
-  <header class="bar">
-    <p class="mark">Jacquie Aiche</p>
-    <h1 class="room">Necklaces</h1>
-    <button class="find" id="find" type="button" aria-expanded="false" aria-controls="finder">Find</button>
-  </header>
+  <div class="top">
+    <header class="bar">
+      <p class="mark">Jacquie Aiche</p>
+      <h1 class="room">Necklaces</h1>
+      <div class="bar-acts">
+        <a class="view bar-view" id="bar-link" href="">View the piece</a>
+        <button class="cart" id="cart" type="button" aria-haspopup="dialog" aria-controls="cart-sheet">Cart <span id="cart-n">0</span></button>
+        <button class="find" id="find" type="button" aria-expanded="false" aria-controls="finder">Find</button>
+      </div>
+    </header>
 
-  <form class="finder" id="finder" hidden role="search">
-    <label class="finder-label" for="query">Find a necklace</label>
-    <input id="query" type="search" placeholder="Opal, diamond, thunderbird…" autocomplete="off" enterkeyhint="search">
-    <p class="finder-count" id="finder-count"></p>
-  </form>
+    <nav class="sift" id="sift" aria-label="Narrow the necklaces">
+      <div class="sift-tabs" id="sift-tabs">
+        <button class="sift-tab" type="button" data-group="stone" aria-pressed="true">Stone</button>
+        <button class="sift-tab" type="button" data-group="metal" aria-pressed="false">Metal</button>
+        <button class="sift-tab" type="button" data-group="price" aria-pressed="false">Price</button>
+      </div>
+      <div class="sift-rail">
+        <button class="sift-page" id="sift-back" type="button" aria-label="Earlier choices" hidden>‹</button>
+        <div class="sift-chips" id="sift-chips"></div>
+        <button class="sift-page" id="sift-on" type="button" aria-label="More choices" hidden>›</button>
+      </div>
+      <div class="sift-end">
+        <button class="chip" id="chip-shared" type="button" aria-pressed="true" hidden>Shared list <span class="chip-n" id="chip-shared-n"></span></button>
+        <button class="chip" id="chip-ready" type="button" aria-pressed="false">Ready to ship <span class="chip-n" id="chip-ready-n"></span></button>
+        <button class="sift-clear" id="sift-clear" type="button" hidden>Clear</button>
+      </div>
+    </nav>
 
-  <main class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Necklaces suspended in a circle">
+    <form class="finder" id="finder" hidden role="search">
+      <label class="finder-label" for="query">Find a necklace</label>
+      <input id="query" type="search" placeholder="Opal, diamond, thunderbird…" autocomplete="off" enterkeyhint="search">
+      <p class="finder-count" id="finder-count"></p>
+    </form>
+  </div>
+
+  <main class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Necklaces suspended in a circle" aria-busy="true">
+    <p class="veil" id="veil" role="status">Arranging the room</p>
     <div class="orbit" id="orbit"></div>
     <button class="nudge prev" id="prev" type="button" aria-label="Previous necklace">
       <span aria-hidden="true">←</span>
@@ -45,19 +80,51 @@
     <button class="nudge next" id="next" type="button" aria-label="Next necklace">
       <span aria-hidden="true">→</span>
     </button>
+    <p class="hint" id="hint">Drag to turn</p>
   </main>
 
   <section class="caption" id="caption" aria-live="polite">
     <div class="scrub" id="scrub">
-      <input id="scrubber" type="range" min="0" max="10000" step="1" value="0" aria-label="Scrub through the necklaces" aria-valuemin="1" aria-valuemax="341" aria-valuetext="1 of 341">
+      <input id="scrubber" type="range" min="0" max="10000" step="1" value="0" aria-label="Scrub through the necklaces" aria-valuemin="1" aria-valuemax="335" aria-valuetext="1 of 335">
+      <div class="marks" id="marks"></div>
     </div>
     <p class="kicker"><span id="cap-index">001</span> <span id="cap-of">of 000</span></p>
     <h2 class="name" id="cap-name"></h2>
     <p class="meta"><span id="cap-type"></span><span id="cap-price"></span><span id="cap-ready"></span></p>
-    <a class="view" id="cap-link" href="" target="_blank" rel="noreferrer">View the piece</a>
+    <p class="acts">
+      <button class="keep" id="keep" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>
+        <span id="keep-word">Save</span>
+      </button>
+      <a class="view" id="cap-link" href="" target="_blank" rel="noreferrer">View the piece</a>
+    </p>
   </section>
 
-  <p class="hint" id="hint">Drag to turn</p>
+  <aside class="tray" id="tray" aria-label="Saved necklaces">
+    <p class="tray-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 12.9a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>
+      Saved <span id="tray-count">0</span>
+    </p>
+    <div class="tray-row" id="tray-row"></div>
+    <div class="tray-acts">
+      <button id="tray-layer" type="button" disabled>Layer</button>
+      <button id="tray-share" type="button" disabled>Share</button>
+    </div>
+  </aside>
+
+  <dialog class="layer" id="layer" aria-label="Layered together">
+    <button class="look-close" id="layer-close" type="button">Close</button>
+    <p class="kicker layer-kicker">Layered together</p>
+    <div class="layer-body">
+      <div class="layer-stage" id="layer-stage"></div>
+      <div class="layer-side">
+        <ol class="layer-list" id="layer-list"></ol>
+        <p class="layer-total">Together <span id="layer-total"></span></p>
+        <div class="layer-pick" id="layer-pick"></div>
+        <p class="layer-note">Lengths are the ones the shop lists. Scale between pieces is approximate.</p>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="look" id="look" aria-label="A closer look">
     <button class="look-close" id="look-close" type="button">Close</button>
@@ -68,11 +135,36 @@
     </div>
     <div class="look-foot">
       <p class="look-name" id="look-name"></p>
-      <a class="view" id="look-link" href="" target="_blank" rel="noreferrer">View the piece</a>
+      <div class="look-acts">
+        <button class="add" id="look-add" type="button">Add to cart</button>
+        <a class="view" id="look-link" href="" target="_blank" rel="noreferrer">Buy the piece</a>
+      </div>
     </div>
+    <p class="look-note" id="look-note" role="status"></p>
   </dialog>
 
-  <script src="catalog.js"></script>
-  <script src="orbit.js?v=12"></script>
+  <dialog class="look cart-sheet" id="cart-sheet" aria-label="Cart">
+    <button class="look-close" id="cart-close" type="button">Close</button>
+    <p class="kicker">Your cart</p>
+    <p class="cart-empty" id="cart-empty">Nothing in the cart yet. Click a necklace, then add it.</p>
+    <ol class="cart-list" id="cart-list" hidden></ol>
+    <p class="layer-note">A preview cart. Nothing is charged. Buy the piece on Jacquie Aiche.</p>
+  </dialog>
+
+  <div class="dock">
+    <a class="view" id="dock-link" href="">View the piece</a>
+  </div>
+
+  <script src="catalog.js?v=2"></script>
+  <script src="orbit.js?v=22"></script>
+  <script src="saved.js?v=3"></script>
+  <script>
+    fetch("api/seen", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ path: location.pathname }),
+      keepalive: true
+    }).catch(function () {});
+  </script>
 </body>
 </html>
