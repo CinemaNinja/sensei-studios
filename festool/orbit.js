@@ -182,18 +182,11 @@
 
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    const grouped = room !== "all";
-    const windowSize = grouped
-      ? Math.min(count, width < 720 ? 5 : 9)
-      : (count < 8 ? count : (width < 720 ? 3 : 5));
-    const spread = grouped
-      ? (count <= windowSize ? Math.min(1.15, (Math.PI * 0.85) / Math.max(count - 1, 1)) : 0.78)
-      : (count < 6 ? Math.PI / Math.max(count, 1) : 0.62);
-    const radius = Math.min(width * (grouped ? 0.46 : 0.4), grouped ? 820 : 640);
+    const windowSize = width < 720 ? 3 : 5;
+    const spread = 0.62;
+    const radius = Math.min(width * 0.4, 640);
     const maxH = height * (width < 720 ? 0.46 : 0.56);
-    const widthBudget = grouped
-      ? width * Math.min(0.18, 0.62 / Math.max(windowSize, 2))
-      : width * 0.3;
+    const widthBudget = width * 0.3;
     let best = 0;
     let bestAbs = Infinity;
 
@@ -219,9 +212,7 @@
       const x = Math.sin(angle) * radius;
       const y = (1 - depth) * 26;
       const fit = Math.min(maxH / (item.h || 1), widthBudget / (item.w || 1));
-      const scale = grouped
-        ? 0.42 + ((depth + 1) / 2) * 0.58
-        : 0.22 + ((depth + 1) / 2) * 0.78;
+      const scale = 0.22 + ((depth + 1) / 2) * 0.78;
       node.style.width = Math.round((item.w || 1) * fit) + "px";
       node.style.height = Math.round((item.h || 1) * fit) + "px";
       node.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) scale(" + scale.toFixed(3) + ") rotate(" + (delta * -6).toFixed(2) + "deg)";
