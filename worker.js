@@ -892,6 +892,9 @@ async function handleRequest(request, env, ctx) {
       if (url.pathname === '/covet') {
         return Response.redirect(origin + '/covet/' + url.search, 301);
       }
+      if (url.pathname === '/festool' || url.pathname === '/festool/carousel' || url.pathname === '/festool/cart') {
+        return Response.redirect(origin + url.pathname + '/' + url.search, 301);
+      }
       if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
         if (PATH_SECTION[path] || NESTED_ROUTES[path] || LEGACY_REDIRECTS[path]) {
           return Response.redirect(origin + path + url.search, 301);
