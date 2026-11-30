@@ -17,6 +17,7 @@
   let dragging = false;
   let lastX = 0;
   let moved = 0;
+  let pressSku = "";
   let glide = 0;
   let seek = null;
   let front = -1;
@@ -70,10 +71,17 @@
   function ensure() {
     const keep = new Set(list.map((item) => item.sku));
     nodes.forEach((node, sku) => {
-      if (!keep.has(sku)) node.remove();
+      if (!keep.has(sku)) {
+        node.remove();
+        nodes.delete(sku);
+      }
     });
     list.forEach((item) => {
-      if (nodes.has(item.sku)) return;
+      const existing = nodes.get(item.sku);
+      if (existing) {
+        if (!existing.isConnected) orbit.append(existing);
+        return;
+      }
       const button = document.createElement("button");
       button.type = "button";
       button.className = "jewel";
@@ -174,15 +182,24 @@
 
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    const radius = Math.min(width * 0.4, 640);
-    const spread = count < 6 ? Math.PI / Math.max(count, 1) : 0.62;
-    const windowSize = count < 8 ? count : (width < 720 ? 3 : 5);
+    const grouped = room !== "all";
+    const windowSize = grouped
+      ? Math.min(count, width < 720 ? 5 : 9)
+      : (count < 8 ? count : (width < 720 ? 3 : 5));
+    const spread = grouped
+      ? (count <= windowSize ? Math.min(1.15, (Math.PI * 0.85) / Math.max(count - 1, 1)) : 0.78)
+      : (count < 6 ? Math.PI / Math.max(count, 1) : 0.62);
+    const radius = Math.min(width * (grouped ? 0.46 : 0.4), grouped ? 820 : 640);
     const maxH = height * (width < 720 ? 0.46 : 0.56);
+    const widthBudget = grouped
+      ? width * Math.min(0.18, 0.62 / Math.max(windowSize, 2))
+      : width * 0.3;
     let best = 0;
     let bestAbs = Infinity;
 
     list.forEach((item, index) => {
       const node = nodes.get(item.sku);
+      if (!node) return;
       const delta = shortest(index, focus, count);
       const abs = Math.abs(delta);
       if (abs < bestAbs) {
@@ -201,8 +218,10 @@
       const depth = Math.cos(Math.max(-1.2, Math.min(1.2, angle)));
       const x = Math.sin(angle) * radius;
       const y = (1 - depth) * 26;
-      const fit = Math.min(maxH / (item.h || 1), (width * 0.3) / (item.w || 1));
-      const scale = 0.22 + ((depth + 1) / 2) * 0.78;
+      const fit = Math.min(maxH / (item.h || 1), widthBudget / (item.w || 1));
+      const scale = grouped
+        ? 0.42 + ((depth + 1) / 2) * 0.58
+        : 0.22 + ((depth + 1) / 2) * 0.78;
       node.style.width = Math.round((item.w || 1) * fit) + "px";
       node.style.height = Math.round((item.h || 1) * fit) + "px";
       node.style.transform = "translate(-50%, -50%) translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) scale(" + scale.toFixed(3) + ") rotate(" + (delta * -6).toFixed(2) + "deg)";
@@ -249,16 +268,13 @@
     }, 900);
   });
 
-  orbit.addEventListener("click", (event) => {
-    if (moved > 8) return;
-    const jewel = event.target.closest(".jewel");
-    if (!jewel) return;
-    const index = list.findIndex((item) => item.sku === jewel.dataset.sku);
-    if (index < 0) return;
-    const delta = shortest(index, focus, list.length);
-    if (Math.abs(delta) > 0.45) bring(index);
-    else shop.open(list[index]);
-  });
+  function openPressed() {
+    if (!pressSku || moved > 14) return;
+    const index = list.findIndex((item) => item.sku === pressSku);
+    pressSku = "";
+    glide = 0;
+    if (index >= 0) shop.open(list[index]);
+  }
 
   const scrubber = document.getElementById("scrubber");
   scrubber.addEventListener("pointerdown", () => {
@@ -326,6 +342,8 @@
     wheeling = false;
     idle = 0;
     if (hint) hint.classList.add("is-gone");
+    const jewel = event.target.closest(".jewel");
+    pressSku = jewel ? jewel.dataset.sku : "";
     try { stage.setPointerCapture(event.pointerId); } catch (err) { /* already released */ }
   });
   stage.addEventListener("pointermove", (event) => {
@@ -339,8 +357,12 @@
     if (!dragging) return;
     dragging = false;
     glide = -(event.clientX - lastX) / 220;
+    openPressed();
   });
-  stage.addEventListener("pointercancel", () => { dragging = false; });
+  stage.addEventListener("pointercancel", () => {
+    dragging = false;
+    pressSku = "";
+  });
 
   if (query) {
     query.addEventListener("input", () => {
