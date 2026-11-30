@@ -49,6 +49,7 @@
   }
 
   const query = document.getElementById("query");
+  let volt = "";
   const cam = { x: 0, y: 0, k: 1 };
   const goal = { x: 0, y: 0, k: 1 };
   let extent = { w: 1, h: 1 };
@@ -65,6 +66,19 @@
 
   function clamp(value, low, high) {
     return Math.min(high, Math.max(low, value));
+  }
+
+  function voltageOf(item) {
+    const name = item.name || "";
+    const line = item.line || "";
+    const blob = name + " " + line;
+    if (/\bCXS 12\b|\bTXS 12\b|\bBP 12\b|\bBP-XS\b|^MXC\b/i.test(name)) return "12";
+    if (/18\s*V/i.test(blob) && !/AWG/i.test(blob)) return "18";
+    if (/\b18\b/.test(name) && !/AWG|DOMINO|^D \d/i.test(blob)) return "18";
+    if (/cordless/i.test(blob)) return "18";
+    if (/^(SCA 8|SCA 16|TCL 6|SYS-MC)\b/i.test(name)) return "18";
+    if (/^BR 10\b/.test(name)) return "18";
+    return "";
   }
 
   function sourceRooms() {
@@ -211,6 +225,8 @@
         button.type = "button";
         button.className = "piece" + (item.cut ? "" : " is-plate");
         button.dataset.sku = item.sku;
+        item.volt = voltageOf(item);
+        if (item.volt) button.dataset.volt = item.volt;
         const price = shop.money(item.price);
         button.setAttribute("aria-label", [item.name, item.line, price].filter(Boolean).join(", "));
         const img = document.createElement("img");
@@ -256,6 +272,19 @@
       });
     });
     applySearch();
+    applyVoltage();
+  }
+
+  function applyVoltage() {
+    slots.forEach((slot) => {
+      const onPack = !volt || slot.item.volt === volt;
+      slot.el.classList.toggle("is-dim", Boolean(volt) && !onPack);
+    });
+    document.querySelectorAll(".volt").forEach((button) => {
+      const on = button.dataset.volt === volt;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function measure() {
@@ -392,6 +421,36 @@
 
   if (!cartMode) {
     shop.renderChips((id) => focusRoom(id));
+    const packs = { "18": 0, "12": 0 };
+    shop.rooms.forEach((room) => {
+      room.items.forEach((item) => {
+        const pack = voltageOf(item);
+        if (packs[pack] != null) packs[pack] += 1;
+      });
+    });
+    const bar = document.createElement("div");
+    bar.className = "volts";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Battery voltage");
+    ["18", "12"].forEach((pack) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "volt";
+      button.dataset.volt = pack;
+      button.setAttribute("aria-pressed", "false");
+      const strong = document.createElement("strong");
+      strong.textContent = pack + "V";
+      const note = document.createElement("span");
+      note.textContent = packs[pack] + " share this pack";
+      button.append(strong, note);
+      button.addEventListener("click", () => {
+        volt = volt === pack ? "" : pack;
+        applyVoltage();
+      });
+      bar.append(button);
+    });
+    const chips = document.getElementById("chips");
+    if (chips) chips.append(bar);
   } else {
     const chips = document.getElementById("chips");
     if (chips) chips.hidden = true;
@@ -432,7 +491,7 @@
   });
 
   stage.addEventListener("pointerdown", (event) => {
-    if (event.target.closest(".zoom, .dock, .qty, .empty")) return;
+    if (event.target.closest(".zoom, .dock, .qty, .empty, .volts")) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     if (event.isPrimary) touches.clear();
     touches.set(event.pointerId, point(event));
