@@ -31,6 +31,8 @@
       item.group = room.group;
       item.href = shopHref(item.href);
       item.src = base + "images/" + item.sku + ".webp?v=ps2";
+      item.thumb = base + "images/sm/" + item.sku + ".webp?v=1";
+      item.tiny = base + "images/xs/" + item.sku + ".webp?v=1";
       bySku.set(item.sku, item);
     });
   });
@@ -151,36 +153,60 @@
     if (link.dataset.nav === view) link.setAttribute("aria-current", "page");
   });
 
-  function renderChips(onPick) {
+  function renderChips(onPick, startId, onHover) {
     const host = document.getElementById("chips");
-    if (!host) return;
+    if (!host) return null;
     host.replaceChildren();
+    const wrap = document.createElement("div");
+    wrap.className = "menu";
+    const bar = document.createElement("div");
+    bar.className = "chip-bar";
+    const rail = document.createElement("div");
+    rail.className = "depts";
+    bar.append(rail);
+    wrap.append(bar);
+    host.append(wrap);
+
     let group = "";
     const buttons = [];
+
+    function select(id, fire) {
+      const target = id || "all";
+      buttons.forEach((node) => {
+        const on = node.dataset.room === target;
+        node.classList.toggle("is-on", on);
+        if (on) node.scrollIntoView({ behavior: "auto", inline: "nearest", block: "nearest" });
+      });
+      if (fire !== false && onPick) onPick(target);
+    }
+
     function make(id, label, pressed) {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "chip" + (pressed ? " is-on" : "");
+      button.className = "dept" + (pressed ? " is-on" : "");
       button.textContent = label;
       button.dataset.room = id;
-      button.addEventListener("click", () => {
-        buttons.forEach((node) => node.classList.toggle("is-on", node === button));
-        onPick(id);
-      });
+      button.addEventListener("click", () => select(id, true));
+      if (onHover && id !== "all") {
+        button.addEventListener("pointerenter", () => onHover(id));
+        button.addEventListener("pointerleave", () => onHover(""));
+      }
       buttons.push(button);
-      host.append(button);
+      rail.append(button);
     }
-    make("all", "All", true);
+
+    make("all", "All", !startId || startId === "all");
     rooms.forEach((room) => {
       if (room.group !== group) {
         const mark = document.createElement("span");
         mark.className = "chip-group";
         mark.textContent = room.group;
-        host.append(mark);
+        rail.append(mark);
         group = room.group;
       }
-      make(room.id, room.label, false);
+      make(room.id, room.label, startId === room.id);
     });
+    return { select: select, bar: bar };
   }
 
   function matches(item, query) {
