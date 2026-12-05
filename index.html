@@ -34,7 +34,7 @@
   <link rel="preload" as="font" href="/assets/fonts/plus-jakarta-sans-700.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/shojumaru-400.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=60">
+  <link rel="stylesheet" href="/styles.css?v=61">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2455,10 +2455,14 @@
           <article class="web-project-card reveal">
             <div class="web-project-preview web-project-live">
               <iframe
-                src="/covet/"
+                src="/covet/?preview=1"
                 title="Covet Aspen live preview"
                 loading="lazy"
+                scrolling="no"
+                tabindex="-1"
+                aria-hidden="true"
               ></iframe>
+              <a class="web-project-live-link" href="/covet/" aria-label="Open Covet Aspen website"></a>
             </div>
             <div class="web-project-body">
               <h3 class="web-project-title">Covet Aspen</h3>
@@ -2561,15 +2565,42 @@
           <h3 class="web-canvas-concepts-title">Infinite Canvas Carousel Shopping Cart Concepts</h3>
           <div class="web-canvas-thumbs">
             <a class="web-canvas-thumb" href="/festool/">
-              <span class="web-canvas-shot shot-festool" aria-hidden="true"></span>
+              <span class="web-canvas-shot">
+                <img
+                  src="/assets/web/canvas-festool.webp"
+                  alt="Festool infinite canvas shopping cart concept"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
               <span class="web-canvas-name">Festool</span>
             </a>
             <a class="web-canvas-thumb" href="/milwaukee/">
-              <span class="web-canvas-shot shot-milwaukee" aria-hidden="true"></span>
+              <span class="web-canvas-shot">
+                <img
+                  src="/assets/web/canvas-milwaukee.webp"
+                  alt="Milwaukee infinite canvas shopping cart concept"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
               <span class="web-canvas-name">Milwaukee</span>
             </a>
             <a class="web-canvas-thumb" href="/jackie_aichi/">
-              <span class="web-canvas-shot shot-aiche" aria-hidden="true"></span>
+              <span class="web-canvas-shot">
+                <img
+                  src="/assets/web/canvas-jacquie-aiche.webp"
+                  alt="Jacquie Aiche infinite canvas carousel shopping cart concept"
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </span>
               <span class="web-canvas-name">Jacquie Aiche</span>
             </a>
           </div>

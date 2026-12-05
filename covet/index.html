@@ -1,29 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <base href="/covet/">
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Covet — Aspen</title>
   <meta name="description" content="Covet Aspen. Jewels chosen by hand, kept for a lifetime. To desire, wish, yearn, or hunger for.">
-  <base href="/covet/">
-  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://senseistudios.com/covet/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Covet — Aspen">
+  <meta property="og:description" content="Covet Aspen. Jewels chosen by hand, kept for a lifetime.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://senseistudios.com/covet/">
+  <meta property="og:image" content="https://senseistudios.com/covet/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=sense49">
+  <link rel="stylesheet" href="styles.css?v=sense99">
+  <link rel="stylesheet" href="card-pack.css?v=1">
   <script>
     (function () {
       var h = new Date().getHours();
       document.documentElement.dataset.hour =
         h < 5 || h >= 20 ? "night" : h < 10 ? "morning" : h < 16 ? "day" : "golden";
+      if (window.self !== window.top || /[?&]preview=1\b/.test(location.search)) {
+        document.documentElement.classList.add("is-preview");
+      }
+      try { history.scrollRestoration = "manual"; } catch (err) { /* older browsers */ }
     })();
   </script>
 </head>
 <body>
+  <div class="veil" id="veil">Covet</div>
   <a class="skip" href="#drift">Skip to the jewels</a>
 
   <header class="nav" id="nav">
-    <a class="wordmark" href="#top"><img src="images/logo.png" alt="Covet"></a>
+    <a class="wordmark" href="#top"><img src="images/logo.webp" alt="Covet"></a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
@@ -57,33 +75,20 @@
   <main>
     <section class="hero" id="top">
       <div class="layers" aria-hidden="true">
-        <!-- Photo layers behind the live shell, switched off for now.
-        <div class="layer" data-speed="0.06">
-          <div class="plate shell-a"></div>
-        </div>
-        <div class="layer" data-speed="0.09">
-          <div class="plate aspen-gold"></div>
-        </div>
-        -->
-        <div class="layer" data-speed="0.14">
-          <div class="plate shell-b" data-abalone></div>
-        </div>
+        <video class="hero-film" src="images/film/slow-blink.mp4" autoplay muted loop playsinline></video>
         <div class="scrim"></div>
       </div>
 
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 class="logo">
-            <img class="logo-feather" src="images/logo-feather.png" alt="">
-            <img class="logo-word" src="images/logo-word.png" alt="Covet">
-          </h1>
+          <img class="logo-feather" src="images/logo-feather.webp" alt="">
           <p class="spoken">verb · kuhv-it</p>
           <p class="lede">To desire, wish, yearn, or hunger for.</p>
           <p class="deck">Covet is a unique store that is truly diverse in its designers and tastes. Designers that embody the uniqueness and quality craftsmanship that bring to life pieces that aren't seen on everyone, everywhere.</p>
+          <h1 class="logo">
+            <img class="logo-word" src="images/logo-word.webp" alt="Covet">
+          </h1>
           <a class="enter" href="#drift">Enter the drift</a>
-        </div>
-        <div class="hero-jewel">
-          <img src="images/float/eye-burst-necklace.png?v=4" alt="Opal eye-burst necklace">
         </div>
       </div>
     </section>
@@ -114,38 +119,7 @@
         <p class="eyebrow">The drift</p>
       </div>
 
-      <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="A drifting circle of Covet jewelry">
-        <button class="jewel" type="button" data-shape="collar" data-name="Feather collar" data-kind="Necklace" data-designer="New photograph">
-          <img src="images/float/feather-collar.png?v=2" alt="Gold feather collar">
-        </button>
-        <button class="jewel" type="button" data-shape="tall" data-name="Feather bracelet" data-kind="Bracelet" data-designer="New photograph">
-          <img src="images/float/feather-bracelet.png" alt="Gold feather bracelet">
-        </button>
-        <button class="jewel" type="button" data-shape="tall" data-name="Opal Eye Burst" data-kind="Necklace" data-designer="Jacquie Aiche" data-price="$20,000" data-href="https://covetaspen.com/products/opal-geometric-dome-evil-eye-burst-inlay-necklace">
-          <img src="images/float/eye-burst-necklace.png?v=3" alt="Opal eye-burst necklace">
-        </button>
-        <button class="jewel" type="button" data-shape="small" data-name="Oval Pavé Hoop" data-kind="Earring" data-designer="Jacquie Aiche" data-price="$1,300" data-href="https://covetaspen.com/products/oval-3-row-pave-diamond-mini-hoop">
-          <img src="images/float/oval-hoop.png?v=3" alt="Oval pavé diamond mini hoop">
-        </button>
-        <button class="jewel" type="button" data-shape="tall" data-name="Scarab" data-kind="Charm" data-designer="Maura Green" data-price="$1,375" data-href="https://covetaspen.com/products/scarab-charm">
-          <img src="images/float/scarab.png?v=3" alt="Carved green scarab charm in gold">
-        </button>
-        <button class="jewel" type="button" data-shape="wide" data-name="Chevron Cigar Band" data-kind="Ring" data-designer="Jacquie Aiche" data-price="$8,000" data-href="https://covetaspen.com/products/opal-triangle-inlay-cigar-band">
-          <img src="images/float/chevron-band.png?v=3" alt="Opal and lapis chevron cigar band">
-        </button>
-        <button class="jewel" type="button" data-shape="tall" data-name="Aquamarine Crystal" data-kind="Necklace" data-designer="Jacquie Aiche" data-price="$8,000" data-href="https://covetaspen.com/products/aqua-aura-crystal-necklace">
-          <img src="images/float/aquamarine.png?v=3" alt="Aquamarine crystal necklace">
-        </button>
-        <button class="jewel" type="button" data-shape="small" data-name="Baguette Mini Hoop" data-kind="Earring" data-designer="Jacquie Aiche" data-price="$2,800" data-href="https://covetaspen.com/products/full-diamond-baguette-mini-hoop">
-          <img src="images/float/baguette-hoop.png?v=3" alt="Full diamond baguette mini hoop">
-        </button>
-        <button class="jewel" type="button" data-shape="tall" data-name="Crescent Fringe" data-kind="Necklace" data-designer="Covet Private Label" data-price="$2,000" data-href="https://covetaspen.com/products/crescent-fringe-necklace">
-          <img src="images/float/crescent.png?v=3" alt="Crescent fringe necklace">
-        </button>
-        <button class="jewel" type="button" data-shape="small" data-name="Constellation" data-kind="Ring" data-designer="Jacquie Aiche" data-price="$2,000" data-href="https://covetaspen.com/products/constellation-ring">
-          <img src="images/float/constellation.png?v=3" alt="Constellation ring">
-        </button>
-
+      <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="A drifting circle of Anima Cupida">
         <button class="nudge prev" type="button" id="prev" aria-label="Previous jewel">
           <span aria-hidden="true">←</span>
         </button>
@@ -155,46 +129,94 @@
       </div>
 
       <div class="caption" id="caption" aria-live="polite">
-        <p class="cap-designer">Jacquie Aiche</p>
-        <h3 class="cap-name">Opal Eye Burst</h3>
-        <p class="cap-meta">Necklace · $20,000</p>
-        <a class="cap-link" id="cap-link" href="https://covetaspen.com/products/opal-geometric-dome-evil-eye-burst-inlay-necklace" target="_blank" rel="noreferrer">View on the current shop</a>
+        <p class="cap-designer">Anima Cupida</p>
+        <h3 class="cap-name">Cyanocitta</h3>
+        <p class="cap-meta">Bluejay Feather · Necklace · Abalone</p>
+        <a class="cap-link" id="cap-link" href="https://covetaspen.com/products/opal-geometric-dome-evil-eye-burst-inlay-necklace" target="_blank" rel="noreferrer" hidden>View on the current shop</a>
       </div>
-      <p class="hint">Scroll or drag to turn · click a jewel to shop</p>
+      <p class="hint">Scroll or drag to turn · click a jewel to read it</p>
     </section>
 
-    <div class="aspen-breath" aria-hidden="true">
-      <div class="plate aspen-gondola"></div>
-    </div>
-
-    <div class="mark" aria-hidden="true"><img src="images/logo-feather.png" alt=""></div>
     <section class="edit" id="edit">
-      <div class="edit-ground" aria-hidden="true"></div>
+      <div class="layers" aria-hidden="true">
+        <div class="layer">
+          <div class="plate shell-b" data-abalone></div>
+        </div>
+        <div class="scrim edit-scrim"></div>
+      </div>
       <div class="edit-stage" id="edit-stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="The edit, a slow sequence of jewels">
         <div class="edit-slides">
-          <figure class="edit-slide is-on" data-caption="The house · layered gold">
-            <img src="images/layers/house.jpg" alt="A woman layered in gold necklaces, cuffs, and a crescent">
-          </figure>
-          <figure class="edit-slide" data-caption="Eye-burst rings · Jacquie Aiche">
-            <img src="images/eye-burst-ring.jpg" alt="A hand wearing four opal inlay eye-burst rings by Jacquie Aiche">
-          </figure>
-          <figure class="edit-slide" data-caption="Hoops · Jacquie Aiche">
-            <img src="images/emerald-hoop.jpg" alt="An ear stacked with emerald, diamond, and eye charms">
-          </figure>
-          <figure class="edit-slide" data-caption="Abalone feather · the shore">
+          <figure class="edit-slide is-on" data-caption="Shell feather · the shore">
             <img src="images/feather.jpg" alt="An abalone feather pendant hanging above the shore">
           </figure>
-          <figure class="edit-slide is-studio" data-caption="Feather collar">
-            <img src="images/float/feather-collar.png?v=2" alt="Gold feather collar">
+          <figure class="edit-slide" data-caption="A spine of gold">
+            <img src="images/edit/spine-gold.webp" alt="A gold feather collar laid down the spine" loading="lazy" decoding="async">
           </figure>
-          <figure class="edit-slide is-studio" data-caption="Eye-burst necklace">
-            <img src="images/float/eye-burst-necklace.png?v=4" alt="Opal eye-burst necklace">
+          <figure class="edit-slide" data-caption="Gold, worn close">
+            <img src="images/edit/skin-gold.webp" alt="Layered gold necklaces and rings against bare skin" loading="lazy" decoding="async">
           </figure>
-          <figure class="edit-slide is-studio" data-caption="Gold feather · Covet">
-            <img src="images/covet-collection/dsc06656.png" alt="A gold feather pendant engraved Covet">
+          <figure class="edit-slide" data-caption="Eye-burst rings · Jacquie Aiche">
+            <img src="images/eye-burst-ring.jpg" alt="A hand wearing four opal inlay eye-burst rings by Jacquie Aiche" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Denim, open at the throat">
+            <img src="images/edit/denim-throat.webp" alt="A denim shirt worn open over layered necklaces and a hand chain" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Hoops · Jacquie Aiche">
+            <img src="images/emerald-hoop.jpg" alt="An ear stacked with emerald, diamond, and eye charms" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Fishnet and a black hat">
+            <img src="images/edit/fishnet-hat.webp" alt="A woman in a black hat and fishnet, layered in gold necklaces" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Abalone feather · candlelight">
+            <img src="images/edit/feather-candle.webp" alt="An abalone feather pendant beside a lit candle on dark marble" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="A butterfly at the mouth">
+            <img src="images/edit/butterfly-mouth.webp" alt="A blue butterfly held at the mouth, with a gold charm below" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Keys held to the sky">
+            <img src="images/edit/keys-sky.webp" alt="A hand holding antique keys against a blue sky" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Gold at the waterline">
+            <img src="images/edit/gold-at-the-water.webp" alt="A gold fringed gown and collar, standing in the water at sunset" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Turquoise at the collar">
+            <img src="images/edit/turquoise-collar.webp" alt="A portrait in a denim shirt with a long turquoise pendant" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Sunglasses, held low">
+            <img src="images/edit/sunglasses.webp" alt="Sunglasses held below the chin, with rings and a hand chain" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="A silver cuff">
+            <img src="images/edit/silver-cuff.webp" alt="A silver cuff on a wrist, in black and white" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Unity, in two metals">
+            <img src="images/edit/unity-metals.webp" alt="Silver and brass Unity charms on snake chains" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Gold on red">
+            <img src="images/edit/gold-on-red.webp" alt="A gold charm resting on a red-painted mouth" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="A pin through red">
+            <img src="images/edit/pin-red.webp" alt="A gold safety pin on red lips" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="A pin, in black and white">
+            <img src="images/edit/pin-mono.webp" alt="A gold safety pin laid across the lips, in black and white" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Fringe and a crescent">
+            <img src="images/edit/fringe-moon.webp" alt="A crescent moon necklace over fringed trousers" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Under a green brim">
+            <img src="images/edit/green-brim-1.webp" alt="A woman in a green hat and fur, wearing a stone necklace" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Stones at the throat">
+            <img src="images/edit/green-brim-2.webp" alt="A stone necklace under a green brim and a fur collar" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="Fur, hat, and gold">
+            <img src="images/edit/green-brim-3.webp" alt="A green hat, green fur, and a gold and stone necklace" loading="lazy" decoding="async">
+          </figure>
+          <figure class="edit-slide" data-caption="The green brim">
+            <img src="images/edit/green-brim-4.webp" alt="A closer portrait under a green brim, in fur and stones" loading="lazy" decoding="async">
           </figure>
           <figure class="edit-slide" data-caption="In the shop · Brigid">
-            <img src="images/press/brigid-2017.jpg" alt="Brigid in the Covet shop, photographed by Hal Williams in 2017">
+            <img src="images/press/brigid-2017.jpg" alt="Brigid in the Covet shop, photographed by Hal Williams in 2017" loading="lazy" decoding="async">
           </figure>
           <button class="edit-arrow prev" type="button" aria-label="Previous image">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
@@ -205,8 +227,6 @@
         </div>
         <div class="edit-copy">
           <p class="eyebrow">The edit</p>
-          <h2>Held to the light.</h2>
-          <p>Opal the color of a shell. Gold the color of the last hour of sun. Diamonds set one by one, for a woman who does not want what everyone else is wearing.</p>
         </div>
         <div class="edit-foot">
           <p class="edit-caption" id="edit-caption"></p>
@@ -216,7 +236,6 @@
       </div>
     </section>
 
-    <div class="mark" aria-hidden="true"><img src="images/logo-feather.png" alt=""></div>
     <section class="portal" id="house">
       <div class="layers" aria-hidden="true">
         <div class="layer" data-speed="0.08">
@@ -232,8 +251,11 @@
       </div>
     </section>
 
-    <div class="mark" aria-hidden="true"><img src="images/logo-feather.png" alt=""></div>
     <section class="collections" id="collections">
+      <div class="layers" aria-hidden="true">
+        <video class="collections-film" src="images/film/boat-wake.mp4" autoplay muted loop playsinline></video>
+        <div class="scrim collections-scrim"></div>
+      </div>
       <div class="press-head">
         <p class="eyebrow">Collections</p>
         <h2>9 rooms.</h2>
@@ -253,14 +275,34 @@
       </div>
     </section>
 
-    <div class="mark" aria-hidden="true"><img src="images/logo-feather.png" alt=""></div>
-    <section class="press" id="press">
+    <section class="cards" id="cards">
       <div class="layers" aria-hidden="true">
         <div class="layer" data-speed="0.06">
-          <div class="plate shell-a"></div>
+          <div class="plate cards-window"></div>
         </div>
-        <div class="layer" data-speed="0.04">
-          <div class="plate aspen-pines"></div>
+        <div class="scrim cards-scrim"></div>
+      </div>
+      <div class="cards-stage" data-pack-stage>
+        <div class="cards-head">
+          <p class="eyebrow">The deck</p>
+          <h2>Pick a card.</h2>
+          <p class="cards-lede">Fifty-two cards and two jokers on black stock, the suits in copper and teal. Half the backs are copper red, half are blue. Sold by the pack, in its own box.</p>
+        </div>
+        <div class="pack" id="card-pack" data-card-pack data-clear="#nav" role="button" tabindex="0" aria-expanded="false" aria-label="Card pack"></div>
+        <p class="cards-meta">54 cards · 2.75 × 4.75 in · two backs</p>
+        <p class="hint">
+          <span class="pack-for-hover">Hover to fan the deck · glide across for a closer look</span>
+          <span class="pack-for-tap">Tap to fan the deck · slide across for a closer look</span>
+        </p>
+        <button class="enter cards-flip" type="button" data-pack-flip aria-pressed="false">Show the backs</button>
+        <p class="cards-note">Click a card to see the box.</p>
+      </div>
+    </section>
+
+    <section class="press" id="press">
+      <div class="layers" aria-hidden="true">
+        <div class="layer">
+          <div class="plate shell-a" data-nacre="images/layers/shell-a.jpg"></div>
         </div>
         <div class="scrim press-scrim"></div>
       </div>
@@ -300,6 +342,21 @@
           <button class="leaf" type="button" data-designer="Hal Williams" data-name="Brigid, 2017">
             <img src="images/press/brigid-2017.jpg" alt="Brigid in the Covet shop, photographed by Hal Williams in 2017">
           </button>
+          <button class="leaf" type="button" data-designer="Aspen Peak" data-name="The People Issue">
+            <img src="images/press/peak-people.jpg" alt="Aspen Peak Modern Luxury cover, The People Issue, woman in a red jacket on a snowmobile">
+          </button>
+          <button class="leaf" type="button" data-designer="Aspen Peak" data-name="Brigid with Vegas">
+            <img src="images/press/horses-promo.jpg" alt="Special promotion featuring Brigid Brumby with Vegas for KOR + Covet, and Tracye Tackbary with Apple for Maison Ullens">
+          </button>
+          <button class="leaf" type="button" data-designer="Zink" data-name="February 2006">
+            <img src="images/press/zink-2006.jpg" alt="Zink magazine cover, February 2006, lace-veiled portrait">
+          </button>
+          <button class="leaf" type="button" data-designer="Zink" data-name="Unveiled">
+            <img src="images/press/editorial-pair.jpg" alt="Black and white fashion editorial, two models holding hands">
+          </button>
+          <button class="leaf" type="button" data-designer="Zink" data-name="Portrait">
+            <img src="images/press/editorial-portrait.jpg" alt="Sepia fashion portrait of a woman seated in a wooden armchair">
+          </button>
         </div>
         <button class="nudge next" id="press-next" type="button" aria-label="Next page"><span aria-hidden="true">→</span></button>
       </div>
@@ -308,25 +365,51 @@
       <p class="hint">Drag through the pages · click one to read</p>
     </section>
 
-    <div class="mark" aria-hidden="true"><img src="images/logo-feather.png" alt=""></div>
     <section class="visit" id="visit">
       <div class="layers" aria-hidden="true">
-        <div class="layer" data-speed="0.1">
-          <div class="plate water-gold"></div>
-        </div>
-        <div class="layer" data-speed="0.04">
-          <div class="plate aspen-lights"></div>
-        </div>
+        <video class="visit-film" src="images/film/hands-void.mp4" autoplay muted loop playsinline></video>
         <div class="scrim visit-scrim"></div>
       </div>
       <div class="visit-copy">
         <p class="eyebrow">Visit</p>
         <h2>Private shopping, by appointment.</h2>
+        <address class="visit-address">
+          <a href="tel:+19709200000">(970) 920-0000</a>
+          <a href="mailto:brigid@covetaspen.com">brigid@covetaspen.com</a>
+        </address>
+        <form class="visit-form" id="visit-form">
+          <label>Name
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Email
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>Note
+            <textarea name="note" required></textarea>
+          </label>
+          <p class="form-error" id="visit-error" role="alert" hidden></p>
+          <button class="enter" type="submit">Request a visit</button>
+        </form>
         <button class="enter" type="button" data-view="store">The current shop</button>
+        <form class="visit-list" id="list-form">
+          <p class="eyebrow">Newsletter</p>
+          <p class="visit-list-line">The mailing list. New pieces, and the occasional special.</p>
+          <div class="visit-list-row">
+            <label>Email
+              <input name="email" type="email" required autocomplete="email" placeholder="Email address">
+            </label>
+            <button class="enter" type="submit">Join</button>
+          </div>
+          <p class="form-error" id="list-error" role="alert" hidden></p>
+          <p class="visit-list-done" id="list-done" hidden>You're on the list.</p>
+        </form>
       </div>
     </section>
 
     <section class="instagram-section" id="instagram">
+      <div class="ig-shell" aria-hidden="true">
+        <video class="ig-film" src="images/film/shoreline-wash.mp4" autoplay muted loop playsinline></video>
+      </div>
       <div class="ig-inner">
         <div class="ig-head">
           <p class="eyebrow">Instagram</p>
@@ -385,9 +468,12 @@
     <div class="store-head">
       <p class="eyebrow">The store</p>
       <h2>Everything, in hand.</h2>
-      <p class="store-note">Pieces made to order are subject to the current price of gold. Everything we have in stock is offered at the price shown.</p>
     </div>
-    <div class="store-filters" id="store-filters" role="tablist" aria-label="Rooms in the store"></div>
+    <div class="store-sort">
+      <div class="store-filters" id="store-filters" role="tablist" aria-label="Rooms in the store"></div>
+      <div class="store-filters store-collections" id="store-collections" role="tablist" aria-label="Anima Cupida" hidden></div>
+    </div>
+    <p class="store-gap" id="store-gap" hidden></p>
     <div class="store-grid" id="store-grid"></div>
   </section>
 
@@ -399,13 +485,18 @@
         <div class="cv-metal" id="cv-metal" role="group" aria-label="Sort by metal">
           <button type="button" data-metal="gold" aria-pressed="false">Gold</button>
           <button type="button" data-metal="silver" aria-pressed="false">Silver</button>
+          <button type="button" data-metal="rose" aria-pressed="false">Rose gold</button>
         </div>
       </div>
+      <p class="cv-hint">scroll to zoom, drag to move, click a piece</p>
     </div>
-    <div class="cv-map" id="cv-map" tabindex="0" role="region" aria-label="Every piece on one surface. Scroll or pinch to zoom, drag or use the arrow keys to move.">
+    <div class="cv-map" id="cv-map" tabindex="0" role="region" aria-label="Every piece on one surface. Scroll to zoom, drag to move, click a piece.">
       <div class="cv-world" id="cv-world"></div>
     </div>
-    <p class="cv-caption" id="cv-caption"></p>
+    <div class="cv-caption" id="cv-caption" hidden>
+      <p class="cv-caption-text" id="cv-caption-text"></p>
+      <div class="cv-piece-metals" id="cv-piece-metals" hidden role="group" aria-label="Metal"></div>
+    </div>
     <div class="cv-zoom" role="group" aria-label="Zoom">
       <button id="cv-out" type="button" aria-label="Zoom out">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
@@ -420,9 +511,17 @@
   </section>
 
   <footer class="foot">
-    <img class="brand" src="images/logo.png" alt="Covet">
-    <p>Jewels, leather goods, home, art, gifts</p>
-    <p class="fine">Jewel photographs are stand-ins from the current collection, until the new ones are made.</p>
+    <div class="plate aspen-gondola" aria-hidden="true">
+      <video class="foot-film" src="images/film/seasons-year.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <div class="foot-copy">
+      <img class="brand" src="images/logo.webp" alt="Covet">
+      <p>Jewels, leather goods, home, art, gifts</p>
+      <p class="fine">402 S Galena Street, Aspen, Colorado · <a href="tel:+19709200000">(970) 920-0000</a> · <a href="mailto:brigid@covetaspen.com">brigid@covetaspen.com</a></p>
+      <p class="foot-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>
+      <p class="fine">Jewel photographs are stand-ins from the current collection, until the new ones are made.</p>
+      <a class="studio-credit" href="https://senseistudios.com" target="_blank" rel="noopener noreferrer">built by senseistudios.com</a>
+    </div>
   </footer>
 
   <aside class="bag-drawer" id="bag-drawer" hidden>
@@ -450,13 +549,24 @@
     <button class="look-close" id="shop-close" type="button">Close</button>
     <p class="shop-kicker" id="shop-kicker"></p>
     <h3 class="shop-name" id="shop-name"></h3>
+    <p class="shop-place" id="shop-place" hidden></p>
     <div class="shop-stage" id="shop-stage">
       <button class="shop-flip prev" id="shop-prev" type="button" aria-label="Previous photo" hidden>‹</button>
       <img id="shop-img" alt="">
       <button class="shop-flip next" id="shop-next" type="button" aria-label="Next photo" hidden>›</button>
     </div>
+    <div class="shop-walk" id="shop-walk" hidden>
+      <button class="shop-step prev" id="shop-back" type="button"><span aria-hidden="true">‹</span> Back</button>
+      <button class="shop-step next" id="shop-forward" type="button">Next <span aria-hidden="true">›</span></button>
+    </div>
     <p class="shop-dots" id="shop-dots"></p>
+    <div class="shop-story" id="shop-story" hidden>
+      <p class="shop-category" id="shop-category"></p>
+      <p class="shop-form" id="shop-form"></p>
+      <p class="shop-copy" id="shop-copy"></p>
+    </div>
     <div class="shop-foot">
+      <div class="shop-variants" id="shop-variants" hidden></div>
       <p class="shop-price" id="shop-price"></p>
       <p class="shop-note" id="shop-note" hidden>Subject to the current price of gold.</p>
       <button class="enter" id="shop-buy" type="button">Buy now</button>
@@ -466,19 +576,23 @@
   <div class="glint" aria-hidden="true"></div>
   <div class="cursor-ring" hidden aria-hidden="true"></div>
 
-  <script src="drift.js?v=sense5"></script>
-  <script src="press.js?v=sense16"></script>
-  <script src="catalog.js?v=sense8"></script>
-  <script src="covet-collection.js?v=sense11"></script>
-  <script src="sections.js?v=sense22"></script>
-  <script src="canvas-data.js?v=1"></script>
-  <script src="canvas.js?v=2"></script>
   <script src="shop-config.js?v=sense3"></script>
-  <script src="cart.js?v=sense3"></script>
-  <script src="atmosphere.js?v=sense11"></script>
-  <script src="edit.js?v=1"></script>
+  <script src="catalog.js?v=sense15"></script>
+  <script src="drift.js?v=sense10"></script>
+  <script src="press.js?v=sense16"></script>
+  <script src="sections.js?v=sense40"></script>
+  <script src="canvas-data.js?v=3"></script>
+  <script src="canvas.js?v=17"></script>
+  <script src="cart.js?v=sense7"></script>
+  <script src="prices.js?v=2"></script>
+  <script src="card-pack.js?v=2"></script>
+  <script src="atmosphere.js?v=sense14"></script>
+  <script src="edit.js?v=2"></script>
   <script src="golden-goo/embed/golden-goo.js?v=5" defer></script>
   <script src="abalone/embed/abalone.js?v=2" defer></script>
+  <script src="nacre/embed/nacre.js?v=3" defer></script>
   <script src="instagram.js?v=1"></script>
+  <script src="launch.js?v=2"></script>
+  <a class="mobile-cta" href="#visit">Write us</a>
 </body>
 </html>

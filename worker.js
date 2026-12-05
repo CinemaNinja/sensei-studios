@@ -170,7 +170,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://i.ytimg.com https://img.youtube.com https://i.vimeocdn.com https://*.cdninstagram.com https://*.fbcdn.net https://*.instagram.com https://api.qrserver.com",
   "font-src 'self'",
-  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
   "connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.qrserver.com",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",

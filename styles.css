@@ -3383,8 +3383,8 @@ details.arsenal-dropdown > summary {
   transition: transform 0.55s ease;
 }
 
-/* Live site inside the card. Full width so the hero animation has a real
-   viewport, and the frame itself scrolls and accepts clicks. */
+/* Live landing-page preview inside the card. Full width so the hero animation
+   has a real viewport, locked to the top with no embedded scrolling. */
 .web-project-card:has(.web-project-live) {
   grid-column: 1 / -1;
 }
@@ -3402,6 +3402,15 @@ details.arsenal-dropdown > summary {
   max-width: none;
   border: 0;
   background: #07090b;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.web-project-live-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
 }
 
 .web-project-card:has(.web-project-live):hover {
@@ -3524,12 +3533,28 @@ details.arsenal-dropdown > summary {
   border: 1px solid var(--border-subtle);
   overflow: hidden;
   position: relative;
+  background: #0a0c12;
   transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.web-canvas-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.45s ease;
 }
 
 .web-canvas-thumb:hover .web-canvas-shot {
   transform: translateY(-4px);
   border-color: var(--border-glow);
+}
+
+.web-canvas-thumb:hover .web-canvas-shot img {
+  transform: scale(1.03);
 }
 
 .web-canvas-name {
@@ -3538,99 +3563,6 @@ details.arsenal-dropdown > summary {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
-}
-
-.shot-festool {
-  background:
-    linear-gradient(#111 0 18%, transparent 18%),
-    radial-gradient(circle, #c8c8c8 0.6px, transparent 0.7px) 0 0 / 10px 10px,
-    #efefef;
-}
-
-.shot-festool::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 5%;
-  left: 34%;
-  width: 16%;
-  height: 8%;
-  border-radius: 999px;
-  background: #7cb518;
-}
-
-.shot-festool::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 34%;
-  bottom: 14%;
-  background:
-    radial-gradient(circle at 16% 28%, #1a1a1a 0 6px, transparent 7px),
-    radial-gradient(circle at 40% 26%, #1a1a1a 0 5px, transparent 6px),
-    radial-gradient(circle at 64% 32%, #1a1a1a 0 6px, transparent 7px),
-    radial-gradient(circle at 86% 28%, #1a1a1a 0 5px, transparent 6px),
-    radial-gradient(circle at 24% 70%, #1a1a1a 0 5px, transparent 6px),
-    radial-gradient(circle at 52% 72%, #1a1a1a 0 6px, transparent 7px),
-    radial-gradient(circle at 78% 66%, #1a1a1a 0 5px, transparent 6px);
-}
-
-.shot-milwaukee {
-  background: linear-gradient(#0a0a0a 0 18%, #f3f3f3 18%);
-}
-
-.shot-milwaukee::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 7px;
-  background: #db011c;
-}
-
-.shot-milwaukee::after {
-  content: "Milwaukee";
-  position: absolute;
-  left: 12%;
-  top: 38%;
-  color: #111;
-  font-family: var(--font-heading);
-  font-size: clamp(0.7rem, 1.6vw, 1.15rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.shot-aiche {
-  background: #f7f4ef;
-}
-
-.shot-aiche::before {
-  content: "Jacquie Aiche";
-  position: absolute;
-  top: 10%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(0.55rem, 1.2vw, 0.85rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #1c1c1c;
-}
-
-.shot-aiche::after {
-  content: "";
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 40%;
-  height: 40%;
-  background:
-    radial-gradient(ellipse at 28% 0%, transparent 42%, #b9976a 43% 44%, transparent 45%),
-    radial-gradient(ellipse at 50% 0%, transparent 40%, #b9976a 41% 42%, transparent 43%),
-    radial-gradient(ellipse at 72% 0%, transparent 42%, #b9976a 43% 44%, transparent 45%);
 }
 
 .web-proposals-block {
