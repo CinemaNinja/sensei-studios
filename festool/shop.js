@@ -230,7 +230,7 @@
         '<p class="fine"></p>' +
         '<div class="sheet-actions">' +
           '<button class="add" type="button">Add to cart</button>' +
-          '<a class="ghost" target="_blank" rel="noreferrer">View on Festool</a>' +
+          '<a class="ghost" target="_blank" rel="noreferrer noopener">View on Festool</a>' +
         '</div>' +
         '<p class="fine concept-note">Concept cart for Festool. Prices are the ones published on festoolusa.com. Nothing is charged here. <a href="/privacy/">Privacy</a>.</p>' +
       '</div>' +
@@ -302,7 +302,7 @@
       const link = document.createElement("a");
       link.href = line.item.href;
       link.target = "_blank";
-      link.rel = "noreferrer";
+      link.rel = "noreferrer noopener";
       link.textContent = line.item.name;
       name.replaceChildren(link);
       row.append(img, name, price);

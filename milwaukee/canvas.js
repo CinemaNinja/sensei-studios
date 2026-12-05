@@ -543,7 +543,7 @@
     overview = document.createElement("div");
     overview.className = "overview";
     world.classList.add("is-map");
-    const jobs = [];
+    const tracks = [];
     sections.forEach((section) => {
       const maxEdge = 1024;
       const scale = Math.min(1, maxEdge / Math.max(section.w, section.h));
@@ -559,6 +559,7 @@
       plate.scale = section.w / bitmapW;
       plate.bitmapW = bitmapW;
       plate.style.transform = "scale(" + plate.scale.toFixed(4) + ")";
+      plate.classList.add("is-pending");
       const canvas = document.createElement("canvas");
       canvas.width = bitmapW;
       canvas.height = bitmapH;
@@ -571,7 +572,7 @@
 
       const tile = document.createElement("button");
       tile.type = "button";
-      tile.className = "map-tile";
+      tile.className = "map-tile is-pending";
       tile.dataset.id = section.id;
       tile.setAttribute("aria-label", section.label + ", " + section.count + " products");
       const pill = document.createElement("span");
@@ -586,7 +587,15 @@
       const dot = document.createElement("span");
       dot.className = "map-dot";
       dot.setAttribute("aria-hidden", "true");
-      tile.append(pill, dot);
+      const load = document.createElement("span");
+      load.className = "section-load";
+      load.setAttribute("role", "progressbar");
+      load.setAttribute("aria-label", "Loading " + section.label);
+      load.setAttribute("aria-valuemin", "0");
+      load.setAttribute("aria-valuemax", "100");
+      const loadFill = document.createElement("i");
+      load.append(loadFill);
+      tile.append(pill, dot, load);
       tile.addEventListener("pointerenter", () => {
         if (!tile.classList.contains("is-focused")) highlight(section.id);
       });
@@ -607,6 +616,7 @@
       mapHud.append(tile);
       hudTiles.push({ section: section, el: tile });
 
+      const jobs = [];
       section.specs.forEach((spec) => {
         const room = spec.room;
         room.items.forEach((item) => {
@@ -620,28 +630,71 @@
           });
         });
       });
+      tracks.push({
+        section: section,
+        plate: plate,
+        tile: tile,
+        fill: loadFill,
+        bar: load,
+        jobs: jobs,
+        total: jobs.length,
+        done: 0
+      });
     });
     world.append(overview);
     mapHud.hidden = false;
-    let active = 0;
-    function pump() {
-      while (active < 12 && jobs.length) {
-        const job = jobs.pop();
-        active += 1;
-        const img = new Image();
-        img.onload = () => {
-          job.ctx.drawImage(img, job.x, job.y, job.w, job.h);
-          active -= 1;
-          pump();
-        };
-        img.onerror = () => {
-          active -= 1;
-          pump();
-        };
-        img.src = job.src;
-      }
+    const order = tracks.slice().sort((a, b) => (a.section.y - b.section.y) || (a.section.x - b.section.x));
+    function paintTrack(track) {
+      const ratio = track.total ? 0.08 + 0.92 * (track.done / track.total) : 1;
+      const pct = Math.round(Math.min(1, ratio) * 100);
+      track.fill.style.transform = "scaleX(" + Math.min(1, ratio).toFixed(4) + ")";
+      track.bar.setAttribute("aria-valuenow", String(pct));
     }
-    pump();
+    function finishTrack(track) {
+      track.plate.classList.remove("is-pending");
+      track.tile.classList.remove("is-pending");
+      track.tile.classList.add("is-ready");
+    }
+    function runSection(index) {
+      if (index >= order.length) return;
+      const track = order[index];
+      track.tile.classList.add("is-bar");
+      paintTrack(track);
+      if (!track.total) {
+        finishTrack(track);
+        runSection(index + 1);
+        return;
+      }
+      let active = 0;
+      let cursor = 0;
+      function pump() {
+        while (active < 12 && cursor < track.jobs.length) {
+          const job = track.jobs[cursor];
+          cursor += 1;
+          active += 1;
+          const img = new Image();
+          const settled = () => {
+            active -= 1;
+            track.done += 1;
+            paintTrack(track);
+            if (track.done >= track.total) {
+              finishTrack(track);
+              runSection(index + 1);
+            } else {
+              pump();
+            }
+          };
+          img.onload = () => {
+            job.ctx.drawImage(img, job.x, job.y, job.w, job.h);
+            settled();
+          };
+          img.onerror = settled;
+          img.src = job.src;
+        }
+      }
+      pump();
+    }
+    runSection(0);
   }
 
   function applyVoltage() {

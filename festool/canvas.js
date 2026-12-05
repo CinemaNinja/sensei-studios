@@ -526,25 +526,59 @@
       });
     });
     world.append(overview);
-    mapHud.hidden = false;
+    mapHud.hidden = true;
+    const bar = document.createElement("div");
+    bar.className = "load-top";
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-label", "Loading Festool");
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    const fill = document.createElement("span");
+    bar.append(fill);
+    stage.append(bar);
+    stage.classList.add("is-booting");
+    const total = jobs.length;
+    let done = 0;
     let active = 0;
+    function paintBar() {
+      const ratio = total ? 0.08 + 0.92 * (done / total) : 1;
+      const pct = Math.round(Math.min(1, ratio) * 100);
+      fill.style.transform = "scaleX(" + Math.min(1, ratio).toFixed(4) + ")";
+      bar.setAttribute("aria-valuenow", String(pct));
+    }
+    function finishBoot() {
+      paintBar();
+      stage.classList.remove("is-booting");
+      mapHud.hidden = false;
+      syncHud();
+      bar.classList.add("is-done");
+      window.setTimeout(() => bar.remove(), 320);
+    }
     function pump() {
+      if (!total) {
+        finishBoot();
+        return;
+      }
       while (active < 12 && jobs.length) {
         const job = jobs.pop();
         active += 1;
         const img = new Image();
+        const settled = () => {
+          active -= 1;
+          done += 1;
+          paintBar();
+          if (done >= total) finishBoot();
+          else pump();
+        };
         img.onload = () => {
           job.ctx.drawImage(img, job.x, job.y, job.w, job.h);
-          active -= 1;
-          pump();
+          settled();
         };
-        img.onerror = () => {
-          active -= 1;
-          pump();
-        };
+        img.onerror = settled;
         img.src = job.src;
       }
     }
+    paintBar();
     pump();
   }
 

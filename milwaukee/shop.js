@@ -192,7 +192,7 @@
         '<p class="fine">Where to buy</p>' +
         '<div class="buy-list"></div>' +
         '<div class="sheet-actions">' +
-          '<a class="ghost" target="_blank" rel="noreferrer">View on Milwaukee</a>' +
+          '<a class="ghost" target="_blank" rel="noreferrer noopener">View on Milwaukee</a>' +
         '</div>' +
         '<p class="fine concept-note">Each button is a retailer that lists this SKU. Nothing is sold on this page. <a href="/privacy/">Privacy</a>.</p>' +
       '</div>' +
@@ -220,7 +220,7 @@
       link.className = "buy";
       link.href = seller.href;
       link.target = "_blank";
-      link.rel = "noreferrer";
+      link.rel = "noreferrer noopener";
       const name = document.createElement("span");
       name.textContent = seller.name;
       name.style.color = "inherit";
