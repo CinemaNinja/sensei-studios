@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milwaukee — Carousel</title>
+  <meta name="description" content="A Sensei Studios concept: turn through Milwaukee power tools, then open where to buy.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Milwaukee — Carousel">
+  <meta property="og:description" content="A Sensei Studios concept: turn through Milwaukee power tools, then open where to buy.">
+  <meta property="og:image" content="https://senseistudios.com/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='0' y='0' width='6' height='32' fill='%23db011c'/%3E%3Ctext x='19' y='21' text-anchor='middle' font-size='13' fill='%23ffffff' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css?v=13">
+</head>
+<body data-view="carousel">
+  <a class="skip" href="#stage">Skip to the tools</a>
+  <header class="top">
+    <div class="brand">
+      <a class="logo" href="../"><img src="../logo.svg" alt="Milwaukee" width="150" height="67"></a>
+      <a class="concept" href="https://senseistudios.com/web">A Sensei Studios concept</a>
+    </div>
+    <nav class="views" aria-label="Shop views">
+      <a href="../" data-nav="canvas">Canvas</a>
+      <a href="./" data-nav="carousel">Carousel</a>
+    </nav>
+    <form class="find" role="search" action="./">
+      <label class="sr" for="query">Search products</label>
+      <input id="query" type="search" placeholder="Search tools" autocomplete="off">
+    </form>
+  </header>
+  <div class="chips" id="chips" aria-label="Categories"></div>
+  <main class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Milwaukee tools in a circle">
+    <div class="orbit" id="orbit"></div>
+    <button class="nudge prev" id="prev" type="button" aria-label="Previous product">←</button>
+    <button class="nudge next" id="next" type="button" aria-label="Next product">→</button>
+    <section class="caption" id="caption" aria-live="polite">
+      <div class="scrub" id="scrub">
+        <input id="scrubber" type="range" min="0" max="10000" step="1" value="0" aria-label="Scrub through the products">
+      </div>
+      <p class="kicker"><span id="cap-kicker"></span> · <span id="cap-index">001</span> <span id="cap-of">of 000</span></p>
+      <h2 id="cap-name"></h2>
+      <p class="meta" id="cap-meta"></p>
+      <div class="actions">
+        <button class="add" id="cap-add" type="button">Where to buy</button>
+        <a class="ghost" id="cap-link" href="" target="_blank" rel="noreferrer">View on Milwaukee</a>
+      </div>
+    </section>
+    <p class="hint" id="hint">Scroll or drag to turn</p>
+  </main>
+  <script src="../config.js?v=1"></script>
+  <script src="../catalog.js?v=2"></script>
+  <script src="../shop.js?v=6"></script>
+  <script src="../orbit.js?v=3"></script>
+</body>
+</html>
