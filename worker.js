@@ -170,7 +170,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://i.ytimg.com https://img.youtube.com https://i.vimeocdn.com https://*.cdninstagram.com https://*.fbcdn.net https://*.instagram.com https://api.qrserver.com",
   "font-src 'self'",
-  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
+  "frame-src 'self' https://covetaspen.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
   "connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com https://api.qrserver.com",
   "media-src 'self' blob:",
   "worker-src 'self' blob:",
@@ -898,9 +898,9 @@ async function handleRequest(request, env, ctx) {
 
     if (request.method === 'GET' || request.method === 'HEAD') {
       const origin = publicOrigin(request);
-      // Stage COVET under /covet/ (assets). Bare /covet must redirect so relative URLs resolve.
-      if (url.pathname === '/covet') {
-        return Response.redirect(origin + '/covet/' + url.search, 301);
+      // COVET lives at its own site now; redirect legacy /covet paths there.
+      if (url.pathname === '/covet' || url.pathname.startsWith('/covet/')) {
+        return Response.redirect('https://covetaspen.com/' + url.search, 301);
       }
       if (url.pathname === '/festool' || url.pathname === '/festool/carousel' || url.pathname === '/festool/cart') {
         return Response.redirect(origin + url.pathname + '/' + url.search, 301);
