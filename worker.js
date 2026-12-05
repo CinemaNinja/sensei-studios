@@ -33,6 +33,13 @@ const SECTION_META = {
     image: '/assets/og-web.jpg',
     canonical: '/web'
   },
+  apps: {
+    title: 'Apps & Software | Sensei Studios',
+    description:
+      'Katana, a native macOS window manager, and Satori, an app concept for the creative genome. Built by Daniel Kelly Brown at Sensei Studios.',
+    image: '/assets/og-web.jpg',
+    canonical: '/apps'
+  },
   story: {
     title: 'Story | Sensei Studios',
     description:
@@ -43,7 +50,7 @@ const SECTION_META = {
   protocol: {
     title: 'Peace Protocol | Sensei Studios',
     description:
-      'A civilization prototype on 180 acres in Old Snowmass: free food, free transportation, free shelter, and universal basic income, held together by a new focus on art.',
+      'Peace Protocol starts as a 90-day woodshop pilot in the Roaring Fork Valley. Free food, shelter, transport, and a basic income are the horizon, after the valley system pays for itself.',
     image: '/assets/protocol/og-protocol.jpg',
     canonical: '/peace-protocol'
   },
@@ -68,6 +75,9 @@ const PATH_SECTION = {
   '/wood': 'wood',
   '/handpan': 'handpan',
   '/web': 'web',
+  '/app': 'apps',
+  '/apps': 'apps',
+  '/katana': 'apps',
   '/story': 'story',
   '/peace-protocol': 'protocol',
   '/protocol': 'protocol',
@@ -132,7 +142,7 @@ const NESTED_ROUTES = {
     parent: 'protocol',
     title: 'Core Initiatives | Peace Protocol | Sensei Studios',
     description:
-      'Robotic fabrication, autonomous transit, community fund, grow pods, and public art sanctuaries in a phased civic blueprint for Old Snowmass.',
+      'Robotic fabrication, autonomous transit, a 20% community-fund rule, and public art sanctuaries in a phased blueprint for Old Snowmass.',
     image: '/assets/protocol/og-protocol.jpg',
     canonical: '/peace-protocol/initiatives'
   }
@@ -895,6 +905,9 @@ async function handleRequest(request, env, ctx) {
       if (url.pathname === '/festool' || url.pathname === '/festool/carousel' || url.pathname === '/festool/cart') {
         return Response.redirect(origin + url.pathname + '/' + url.search, 301);
       }
+      if (url.pathname === '/milwaukee' || url.pathname === '/milwaukee/carousel') {
+        return Response.redirect(origin + url.pathname + '/' + url.search, 301);
+      }
       if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
         if (PATH_SECTION[path] || NESTED_ROUTES[path] || LEGACY_REDIRECTS[path]) {
           return Response.redirect(origin + path + url.search, 301);
@@ -903,6 +916,28 @@ async function handleRequest(request, env, ctx) {
 
       const legacy = LEGACY_REDIRECTS[path];
       if (legacy) return Response.redirect(origin + legacy, 301);
+
+      if (path === '/sitemap.xml') {
+        const assetUrl = new URL(request.url);
+        assetUrl.pathname = '/sitemap.xml';
+        assetUrl.search = '';
+        const asset = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+        let xml = await asset.text();
+        const appsLoc = `${origin}/apps`;
+        if (!xml.includes(appsLoc)) {
+          xml = xml.replace(
+            '</urlset>',
+            `  <url>\n    <loc>${appsLoc}</loc>\n    <changefreq>weekly</changefreq>\n  </url>\n</urlset>`
+          );
+        }
+        return new Response(request.method === 'HEAD' ? null : xml, {
+          status: 200,
+          headers: {
+            'content-type': 'application/xml; charset=utf-8',
+            'cache-control': 'public, max-age=300'
+          }
+        });
+      }
 
       const route = routeForPath(path);
       const acceptsHtml = (request.headers.get('accept') || '').includes('text/html');
