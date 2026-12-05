@@ -34,7 +34,7 @@
   <link rel="preload" as="font" href="/assets/fonts/plus-jakarta-sans-700.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/shojumaru-400.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=58">
+  <link rel="stylesheet" href="/styles.css?v=60">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -2807,28 +2807,34 @@
                 <button type="button" role="tab" aria-selected="false" data-katana-dot="3">Tablet</button>
               </div>
             </div>
+
+            <div class="apps-katana-support" id="support-apps" aria-labelledby="katana-support-title">
+              <div class="apps-katana-venmo">
+                <div class="apps-venmo-qr-frame">
+                  <img class="apps-venmo-qr" src="/assets/katana-venmo-qr.svg?v=2" alt="QR code that opens @senseistudios in the Venmo app" width="148" height="148">
+                </div>
+                <div class="apps-katana-venmo-copy">
+                  <div class="apps-donate-head">
+                    <span class="apps-donate-badge apps-donate-badge--primary">Venmo</span>
+                    <span class="apps-donate-handle-tag">@senseistudios</span>
+                  </div>
+                  <h3 class="apps-donate-title" id="katana-support-title">Donate with Venmo</h3>
+                  <p class="apps-donate-desc">Scan with your phone camera. It opens @senseistudios in the Venmo app.</p>
+                </div>
+              </div>
+              <div class="apps-katana-support-divider" aria-hidden="true"></div>
+              <div class="apps-zelle-row">
+                <p>You can Zelle to this email if you want.</p>
+                <div class="apps-zelle-box">
+                  <code class="apps-zelle-handle" id="zelle-handle-value">brown@senseistudios.com</code>
+                  <button type="button" class="btn btn-outline btn-sm apps-copy-btn" data-copy-target="zelle-handle-value">Copy</button>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <div class="apps-support-card reveal" id="support-apps">
-            <div class="apps-donate-option apps-donate-primary">
-              <div class="apps-donate-head">
-                <span class="apps-donate-badge apps-donate-badge--primary">Venmo</span>
-                <span class="apps-donate-handle-tag">@senseistudios</span>
-              </div>
-              <h3 class="apps-donate-title">Donate with Venmo</h3>
-              <p class="apps-donate-desc">Scan with your phone camera. It opens @senseistudios in the Venmo app.</p>
-              <img class="apps-venmo-qr" src="/assets/katana-venmo-qr.svg?v=2" alt="QR code that opens @senseistudios in the Venmo app" width="148" height="148">
-            </div>
-            <div class="apps-zelle-row">
-              <p>You can Zelle to this email if you want.</p>
-              <div class="apps-zelle-box">
-                <code class="apps-zelle-handle" id="zelle-handle-value">brown@senseistudios.com</code>
-                <button type="button" class="btn btn-outline btn-sm apps-copy-btn" data-copy-target="zelle-handle-value">Copy</button>
-              </div>
-            </div>
-          </div>
-
           <article class="apps-feature-card apps-concept-card reveal" id="satori" aria-labelledby="satori-title">
+            <p class="apps-concept-play">creation as play</p>
             <a class="apps-katana-show apps-concept-shot" href="/satori/" aria-label="Open the Satori proposal">
               <div class="apps-katana-show-frame">
                 <div class="apps-katana-show-viewport">

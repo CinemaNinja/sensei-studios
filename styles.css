@@ -3789,6 +3789,34 @@ details.arsenal-dropdown > summary {
   object-position: center 18%;
 }
 
+.apps-concept-play {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1.2rem 1.25rem 0.1rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: linear-gradient(100deg, #fff8e7 0%, #ffb142 32%, #fff 50%, #ff4500 68%, #ffb142 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: apps-concept-play-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes apps-concept-play-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps-concept-play { animation: none; }
+}
+
 .apps-concept-markblock {
   display: flex;
   flex-direction: column;
@@ -4113,13 +4141,58 @@ details.arsenal-dropdown > summary {
 }
 
 .apps-venmo-qr {
-  width: 148px;
-  height: 148px;
+  width: 132px;
+  height: 132px;
   flex-shrink: 0;
   display: block;
   background: #fff;
-  border-radius: 12px;
+  border-radius: 10px;
+  padding: 5px;
+}
+
+.apps-venmo-qr-frame {
+  flex-shrink: 0;
   padding: 6px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 177, 66, 0.32);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 24px rgba(255, 177, 66, 0.08);
+}
+
+.apps-katana-support {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 2.8vw, 2.1rem) clamp(1.25rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 177, 66, 0.09), transparent 68%),
+    rgba(7, 9, 14, 0.56);
+}
+
+.apps-katana-venmo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem 1.75rem;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.apps-katana-venmo-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.apps-katana-support-divider {
+  width: min(100%, 34rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 177, 66, 0.28), transparent);
 }
 
 .apps-install-note {
@@ -4202,24 +4275,24 @@ details.arsenal-dropdown > summary {
 .apps-donate-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: flex-start;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
 .apps-donate-badge {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 0.25rem 0.7rem;
+  padding: 0.22rem 0.68rem;
   border-radius: var(--radius-full);
 }
 
 .apps-donate-badge--primary {
   background: rgba(255, 168, 52, 0.14);
   color: var(--accent-gold-bright);
-  border: 1px solid rgba(255, 177, 66, 0.4);
+  border: 1px solid rgba(255, 177, 66, 0.42);
 }
 
 .apps-donate-badge--secondary {
@@ -4230,24 +4303,26 @@ details.arsenal-dropdown > summary {
 
 .apps-donate-handle-tag {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
   color: var(--text-dim);
 }
 
 .apps-donate-title {
   font-family: var(--font-heading);
-  font-size: 1.7rem;
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
   color: #fff;
-  letter-spacing: 0.04em;
-  margin: 0;
+  letter-spacing: 0.05em;
+  line-height: 1.02;
+  margin: 0.1rem 0 0;
 }
 
 .apps-donate-desc {
   color: var(--text-muted);
-  font-size: 0.93rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: 34ch;
   margin: 0;
-  flex: 1;
 }
 
 .apps-donate-cta {
@@ -4259,15 +4334,14 @@ details.arsenal-dropdown > summary {
 }
 
 .apps-zelle-box {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  flex-wrap: wrap;
-  margin-top: 0.25rem;
-  padding: 0.75rem 0.9rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 177, 66, 0.35);
-  border-radius: 10px;
+  padding: 0.38rem 0.42rem 0.38rem 0.85rem;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 177, 66, 0.28);
+  border-radius: var(--radius-full);
+  max-width: 100%;
 }
 
 .apps-zelle-label {
@@ -4280,32 +4354,30 @@ details.arsenal-dropdown > summary {
 
 .apps-zelle-handle {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   color: #fff;
   word-break: break-all;
-  flex: 1;
-  min-width: 12ch;
 }
 
 .apps-copy-btn {
-  padding: 0.35rem 0.8rem;
-  font-size: 0.74rem;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.72rem;
   flex-shrink: 0;
 }
 
 .apps-zelle-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: center;
+  gap: 0.65rem 1rem;
   flex-wrap: wrap;
-  margin-top: 1.25rem;
+  text-align: center;
 }
 
 .apps-zelle-row p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
 }
 
 .apps-zelle-note {
@@ -4347,6 +4419,22 @@ details.arsenal-dropdown > summary {
 
   .apps-donate-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .apps-katana-venmo {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .apps-katana-venmo-copy {
+    align-items: center;
+  }
+
+  .apps-donate-head {
+    justify-content: center;
   }
 }
 
