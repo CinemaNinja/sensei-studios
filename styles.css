@@ -1837,7 +1837,6 @@ details.arsenal-dropdown > summary {
   animation: none;
 }
 
-
 .hero-logo-lens {
   position: absolute;
   left: 50%;
@@ -1934,6 +1933,84 @@ details.arsenal-dropdown > summary {
   font-size: 0.75rem;
 }
 
+.btn[data-glass-host] {
+  overflow: visible;
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.btn-primary[data-glass-host],
+.btn-orange[data-glass-host] {
+  background-color: #ff8a3d;
+  background-image: none;
+}
+
+.btn-gold[data-glass-host] {
+  background-color: #ffb142;
+  background-image: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn[data-glass-host]:hover {
+  transform: none;
+}
+
+.btn-primary[data-glass-host]:hover,
+.btn-orange[data-glass-host]:hover,
+.btn-gold[data-glass-host]:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.btn-outline[data-glass-host]:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-btn[data-glass-host] {
+  overflow: visible;
+  transition: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  background-image: none;
+}
+
+.filter-btn[data-glass-host]:hover,
+.filter-btn[data-glass-host].active,
+.filter-btn[data-glass-host][aria-selected="true"] {
+  color: var(--accent-orange-bright);
+  box-shadow: none;
+}
+
+.filter-btn[data-glass-host].active,
+.filter-btn[data-glass-host][aria-selected="true"] {
+  outline: 1px solid rgba(255, 168, 52, 0.9);
+  outline-offset: 1px;
+}
+
+[data-glass-host] > .hero-glass-lens {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.hero-reel-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
 .hero-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2020,7 +2097,8 @@ details.arsenal-dropdown > summary {
   color: var(--text-muted);
 }
 
-.proof-names button {
+.proof-names button,
+.proof-names a {
   font: inherit;
   letter-spacing: inherit;
   color: rgba(244, 251, 255, 0.92);
@@ -2029,10 +2107,13 @@ details.arsenal-dropdown > summary {
   border-bottom: 1px solid rgba(186, 230, 253, 0.28);
   padding: 0.12rem 0 0.05rem;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .proof-names button:hover,
-.proof-names button:focus-visible {
+.proof-names button:focus-visible,
+.proof-names a:hover,
+.proof-names a:focus-visible {
   color: #fff;
   border-bottom-color: var(--accent-gold);
 }
@@ -4856,7 +4937,6 @@ details.arsenal-dropdown > summary {
     radial-gradient(circle at 78% 82%, rgba(0, 240, 255, 0.1), transparent 42%),
     #14161c;
 }
-
 
 .protocol-entropy-body a {
   color: var(--accent-gold);

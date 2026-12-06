@@ -35,7 +35,7 @@
   <link rel="preload" as="font" href="/assets/fonts/shojumaru-400.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/glassen/style.css">
-  <link rel="stylesheet" href="/styles.css?v=63">
+  <link rel="stylesheet" href="/styles.css?v=76">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -281,10 +281,14 @@
         </p>
 
         <div class="hero-cta-group">
-          <button type="button" class="btn btn-primary hero-reel-btn" id="hero-reel-btn" data-video-type="youtube" data-video-id="9G1n3BTHkxw" data-video-title="Official Director Reel">
-            <span class="play-dot" aria-hidden="true">▶</span> Watch Director Reel
+          <button type="button" class="btn btn-primary hero-reel-btn" id="hero-reel-btn" data-glass-host data-video-type="youtube" data-video-id="9G1n3BTHkxw" data-video-title="Official Director Reel">
+            <canvas class="hero-glass-lens" aria-hidden="true"></canvas>
+            <span class="hero-reel-label"><span class="play-dot" aria-hidden="true">▶</span> Watch Director Reel</span>
           </button>
-          <a href="#contact" class="btn btn-outline">Book a Project</a>
+          <a href="#contact" class="btn btn-outline hero-book-btn" id="hero-book-btn" data-glass-host draggable="false">
+            <canvas class="hero-glass-lens" aria-hidden="true"></canvas>
+            <span class="hero-reel-label">Book a Project</span>
+          </a>
         </div>
 
         <div class="hero-stats-grid">
@@ -319,34 +323,34 @@
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="pUYJyEizO3E" data-video-title="Boeing UAV Light Show Event Recap">Boeing</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="pUYJyEizO3E" data-video-title="Boeing UAV Light Show Event Recap">HireUAV</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="eme6HuPjlTY" data-video-title="July 4th Aspen Drone Light Show">Nova Sky Stories</button></li>
-            <li>Buckhorn Public Arts</li>
+            <li><a href="https://www.buckhornpublicarts.org/" target="_blank" rel="noopener noreferrer">Buckhorn Public Arts</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="794249931" data-video-title="Public Works Reel">The Public Works</button></li>
-            <li>Spyder</li>
-            <li>Red Bull</li>
-            <li>Kiewit</li>
-            <li>CMH Heli-Skiing</li>
-            <li>Eagle Pass Heli Skiing</li>
-            <li>Smartwool</li>
+            <li><a href="https://www.spyder.com/" target="_blank" rel="noopener noreferrer">Spyder</a></li>
+            <li><a href="https://www.redbull.com/" target="_blank" rel="noopener noreferrer">Red Bull</a></li>
+            <li><a href="https://www.kiewit.com/" target="_blank" rel="noopener noreferrer">Kiewit</a></li>
+            <li><a href="https://www.cmhheli.com/" target="_blank" rel="noopener noreferrer">CMH Heli-Skiing</a></li>
+            <li><a href="https://eaglepassheli.com/" target="_blank" rel="noopener noreferrer">Eagle Pass Heli Skiing</a></li>
+            <li><a href="https://www.smartwool.com/" target="_blank" rel="noopener noreferrer">Smartwool</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="449444843" data-video-title="Honey Stinger — Nicole Mericle">Honey Stinger</button></li>
-            <li>Quanta</li>
+            <li><a href="https://www.quantaservices.com/" target="_blank" rel="noopener noreferrer">Quanta</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="41474647" data-video-title="Sideshow Collectibles">Sideshow Collectibles</button></li>
-            <li>Blamo Toys</li>
-            <li>Marmot</li>
+            <li><a href="https://blamo.store/" target="_blank" rel="noopener noreferrer">Blamo Toys</a></li>
+            <li><a href="https://www.marmot.com/" target="_blank" rel="noopener noreferrer">Marmot</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="201754182" data-video-title="Jeep X Games Dogsled">Jeep</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="0zkceFUcCbI" data-video-title="The Airstream Creed">Airstream</button></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="201754182" data-video-title="Jeep X Games Dogsled">X Games</button></li>
-            <li>Ford</li>
-            <li>Kia</li>
+            <li><a href="https://www.ford.com/" target="_blank" rel="noopener noreferrer">Ford</a></li>
+            <li><a href="https://www.kia.com/" target="_blank" rel="noopener noreferrer">Kia</a></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="Hqg6IMffrc0" data-video-title="Cloud X Aspen">Douglas Elliman</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="Hqg6IMffrc0" data-video-title="Cloud X Aspen">Christie’s</button></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="313244155" data-video-title="Spencer Hansen at SKYE Gallery">Sky Gallery</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="xgnLsw2zK3M" data-video-title="The Aspen Way">Aspen Snowmass</button></li>
             <li><button type="button" data-open-video data-video-type="youtube" data-video-id="CByBl7r0O2c" data-video-title="Aspen Ski Company Logo Animation">Aspen Ski Company</button></li>
-            <li>Silverton Mountain</li>
+            <li><a href="https://silvertonmountain.com/" target="_blank" rel="noopener noreferrer">Silverton Mountain</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="49712059" data-video-title="Snowmass Fireworks 2011">Town of Snowmass</button></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="179604384" data-video-title="Hybycozo at Red Rocks">Red Rocks</button></li>
-            <li>Camp 4 Collective</li>
-            <li>Black Diamond</li>
+            <li><a href="https://camp4collective.com/" target="_blank" rel="noopener noreferrer">Camp 4 Collective</a></li>
+            <li><a href="https://www.blackdiamondequipment.com/" target="_blank" rel="noopener noreferrer">Black Diamond</a></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="69921147" data-video-title="F-Stop Product Animations">f-stop</button></li>
             <li><button type="button" data-open-video data-video-type="vimeo" data-video-id="4148322" data-video-title="AeroGarden Petunia Timelapse">AeroGarden</button></li>
           </ul>
@@ -4481,6 +4485,7 @@
   <script src="/protocol-globe.js?v=2" defer></script>
   <script src="/script.js?v=27" defer></script>
   <script type="module" src="/assets/hero-logo-glass.js?v=5"></script>
+  <script type="module" src="/assets/liquid-glass/reel-glass.js?v=5"></script>
   <script>
     (function () {
       function openAppsSection(updateUrl, focusId) {
