@@ -222,8 +222,8 @@
       '<div class="aura screen-only" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<header class="topbar screen-only">' +
         '<a class="brand" href="/">' +
-          '<img src="/assets/cinema_samurai_logo_nav.webp?v=4" alt="" width="36" height="32">' +
-          "<span>Sensei Studios</span>" +
+          '<img class="brand-mark" src="/assets/cinema_samurai_logo_nav.webp?v=4" alt="" width="36" height="32">' +
+          '<img class="brand-word" src="/assets/sensei_studios_wordmark.webp?v=4" alt="Sensei Studios" width="114" height="30">' +
         "</a>" +
         '<p class="topbar-name">' + esc(data.name) + "</p>" +
         '<button type="button" class="pdf-btn" data-download>Download PDF</button>' +
