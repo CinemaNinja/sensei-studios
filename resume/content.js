@@ -48,6 +48,10 @@ const RESUME = {
     {
       label: "Compute",
       value: "Custom-built dual-RTX 4090 PC, fully kitted M5 MacBook Pro"
+    },
+    {
+      label: "CNC",
+      value: "Own and built multiple CNC machines that I design and create art and products with."
     }
   ],
 
