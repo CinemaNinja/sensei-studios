@@ -1,8 +1,12 @@
-/* Renders the scroll resume from RESUME and wires the PDF button. */
+/* Renders the scroll resume from RESUME, runs the motion, and wires the PDF button.
+   Copy lives in content.js. */
 
 (function () {
   const data = RESUME;
+  const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduced) root.classList.add("motion");
 
   function esc(value) {
     return String(value == null ? "" : value)
@@ -12,156 +16,210 @@
       .replace(/"/g, "&quot;");
   }
 
-  function referenceIdentity(person) {
-    const bits = [person.name];
-    if (person.title) bits.push(person.title);
-    if (person.org) bits.push(person.org);
-    return bits.join(", ");
+  function pad(number) {
+    return String(number).padStart(2, "0");
   }
 
-  function referenceLinks(person) {
+  /* label is already-escaped HTML. Web links open in a new tab. */
+  function link(label, href, className) {
+    const web = /^https?:/.test(href);
+    return (
+      '<a class="' + (className || "ln") + '" href="' + esc(href) + '"' +
+      (web ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>"
+    );
+  }
+
+  /* A line of copy is a string, or a list of strings and pieces with b, i, or href. */
+  function rich(value) {
+    if (value == null) return "";
+    if (typeof value === "string") return esc(value);
+    return value.map(function (piece) {
+      if (typeof piece === "string") return esc(piece);
+      let html = esc(piece.t);
+      if (piece.i) html = "<em>" + html + "</em>";
+      if (piece.b) html = "<strong>" + html + "</strong>";
+      if (piece.href) html = link(html, piece.href);
+      return html;
+    }).join("");
+  }
+
+  const pipe = ' <span class="sep">|</span> ';
+
+  function contactLine() {
+    return data.contact.map(function (item) {
+      return item.href ? link(esc(item.label), item.href) : esc(item.label);
+    }).join(' <span class="sep">|</span> ');
+  }
+
+  function referenceContact(person) {
     const bits = [];
-    if (person.phone && person.phoneHref) {
-      bits.push('<a href="' + esc(person.phoneHref) + '">' + esc(person.phone) + "</a>");
+    if (person.phone) {
+      bits.push(person.phoneHref ? link(esc(person.phone), person.phoneHref) : esc(person.phone));
     }
-    if (person.phone2 && person.phone2Href) {
-      bits.push('<a href="' + esc(person.phone2Href) + '">' + esc(person.phone2) + "</a>");
-    }
-    if (person.email) {
-      bits.push('<a href="mailto:' + esc(person.email) + '">' + esc(person.email) + "</a>");
-    }
-    return bits.join(" · ");
+    if (person.email) bits.push(link(esc(person.email), "mailto:" + person.email));
+    return bits.join(' <span class="sep">·</span> ');
   }
 
-  function referencePlain(person) {
-    const bits = [referenceIdentity(person)];
-    if (person.phone) bits.push(person.phone);
-    if (person.phone2) bits.push(person.phone2);
-    if (person.email) bits.push(person.email);
-    return bits.join(" · ");
+  /* The name, one line per word, one span per letter so the letters can rise in. */
+  function nameMarkup(name) {
+    let count = 0;
+    const lines = name.split(" ").map(function (word) {
+      const letters = word.split("").map(function (letter) {
+        count += 1;
+        return '<span class="ch" data-n="' + count + '">' + esc(letter) + "</span>";
+      }).join("");
+      return '<span class="h1-line">' + letters + "</span>";
+    }).join(" ");
+    return '<h1 aria-label="' + esc(name) + '"><span aria-hidden="true">' + lines + "</span></h1>";
   }
 
-  function referenceBlock(resume) {
-    if (!resume.references || !resume.references.length) return "";
-    return resume.references.map(function (person) {
-      if (!person.name) return "";
-      const links = referenceLinks(person);
+  function head(index, title) {
+    return (
+      '<header class="scene-head" data-parallax="0.16">' +
+        '<span class="ghost" aria-hidden="true">' + pad(index) + "</span>" +
+        '<p class="chapter-kicker reveal"><span>' + pad(index) + "</span></p>" +
+        '<h2 class="scene-title watch"><span class="title-mask"><span class="title-inner">' + esc(title) + "</span></span></h2>" +
+      "</header>"
+    );
+  }
+
+  function ticker(reverse) {
+    const phrase = data.titles.map(esc).join(' <i>|</i> ') + " <i>|</i> ";
+    let run = "";
+    for (let i = 0; i < 3; i += 1) run += "<span>" + phrase + "</span>";
+    return (
+      '<div class="ticker' + (reverse ? " ticker-reverse" : "") + '" data-parallax="' + (reverse ? "-0.3" : "0.3") + '" aria-hidden="true">' +
+        '<div class="ticker-shift"><div class="ticker-track">' + run + run + "</div></div>" +
+      "</div>"
+    );
+  }
+
+  function skillsBlock() {
+    const rows = data.skills.map(function (item) {
       return (
-        '<p class="reference"><span>Reference</span>' +
-        esc(referenceIdentity(person)) +
-        (links ? " · " + links : "") +
-        "</p>"
+        '<div class="skill-row reveal glow">' +
+          "<h3>" + esc(item.label) + "</h3>" +
+          "<p>" + rich(item.value) + "</p>" +
+        "</div>"
       );
     }).join("");
+    return (
+      '<div class="skill-table" data-stagger="70">' +
+        '<div class="table-head reveal"><span>' + esc(data.skillsHead[0]) + "</span><span>" + esc(data.skillsHead[1]) + "</span></div>" +
+        rows +
+      "</div>"
+    );
   }
 
-  function referencePrint(resume) {
-    if (!resume.references || !resume.references.length) return "";
-    return "<h2>References</h2>" + resume.references.map(function (person) {
-      if (!person.name) return "";
-      return "<p>" + esc(referencePlain(person)) + "</p>";
+  function rosterBlock() {
+    return data.roster.map(function (group) {
+      const brands = group.items.split(", ").map(function (brand, index) {
+        return '<span class="roster-brand" data-n="' + index + '">' + esc(brand) + "</span>";
+      }).join(", ");
+      return '<p class="roster-group reveal watch"><strong>' + esc(group.label) + "</strong> " + brands + "</p>";
     }).join("");
   }
 
-  function fieldStrip(resume) {
-    if (!resume.field || !resume.field.length) return "";
-    const figures = resume.field.map(function (photo) {
+  function experienceBlock() {
+    const items = data.experience.map(function (job) {
+      const org = job.orgHref
+        ? link(esc(job.org), job.orgHref, "ln org")
+        : '<span class="org">' + esc(job.org) + "</span>";
+      const bullets = job.bullets && job.bullets.length
+        ? "<ul>" + job.bullets.map(function (bullet) { return "<li>" + rich(bullet) + "</li>"; }).join("") + "</ul>"
+        : "";
+      const work = job.work && job.work.length
+        ? '<p class="xp-work">' + esc(data.workLabel) + " " +
+          job.work.map(function (film) { return link(esc(film.label), film.href); }).join(' <span class="sep">|</span> ') +
+          "</p>"
+        : "";
       return (
-        "<figure>" +
-          '<div class="field-frame">' +
+        '<li class="xp reveal">' +
+          '<article class="card glow tilt">' +
+            '<header class="xp-head">' +
+              "<h3>" + esc(job.role) + ", " + org + "</h3>" +
+              '<p class="xp-meta">' + esc(job.meta) + "</p>" +
+            "</header>" +
+            bullets +
+            work +
+          "</article>" +
+        "</li>"
+      );
+    }).join("");
+    return '<ol class="timeline">' + items + "</ol>";
+  }
+
+  function fieldStrip() {
+    if (!data.field || !data.field.length) return "";
+    const figures = data.field.map(function (photo) {
+      return (
+        '<figure class="reveal">' +
+          '<div class="field-frame" data-parallax="0.09">' +
             '<img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '" width="750" height="750" loading="lazy" decoding="async">' +
           "</div>" +
-          "<figcaption>" + esc(photo.caption) + "</figcaption>" +
         "</figure>"
       );
     }).join("");
-    return '<div class="field-strip" aria-label="In the field">' + figures + "</div>";
+    return '<div class="field-strip" data-stagger="110">' + figures + "</div>";
   }
 
-  function filmMarkup(chapter, plain) {
-    const films = (chapter.films || (chapter.film ? [chapter.film] : [])).filter(function (film) {
-      return film && film.href;
-    });
-    if (!films.length) return "";
-    if (plain) {
-      return films.map(function (film) {
-        return "<p>Film: <a href=\"" + esc(film.href) + "\">" + esc(film.label || film.href) + "</a></p>";
-      }).join("");
-    }
-    return films.map(function (film) {
-      return '<p class="reference"><span>Film</span><a href="' + esc(film.href) + '">' + esc(film.label || film.href) + "</a></p>";
-    }).join("");
+  function creditsBlock() {
+    return (
+      '<ul class="credit-list" data-stagger="90">' +
+        data.credits.map(function (credit) {
+          return '<li class="reveal"><div class="card glow">' + rich(credit) + "</div></li>";
+        }).join("") +
+      "</ul>"
+    );
   }
 
-  function chaptersBlock(resume) {
-    if (!resume.chapters || !resume.chapters.length) return "";
-    return resume.chapters.map(function (chapter) {
-      const bullets = chapter.bullets.map(function (bullet) {
-        return "<li>" + esc(bullet) + "</li>";
-      }).join("");
-      const when = [chapter.role, chapter.time].filter(Boolean).join(" · ");
-      const linked = chapter.reference ? referenceLinks(chapter.reference) : "";
-      const who = chapter.reference && chapter.reference.name
-        ? '<p class="reference"><span>Reference</span>' + esc(referenceIdentity(chapter.reference)) + (linked ? " · " + linked : "") + "</p>"
-        : "";
-      const film = filmMarkup(chapter, false);
+  function educationBlock() {
+    return data.education.map(function (item) {
       return (
-        "<article>" +
-          "<h2>" + esc(chapter.org) + "</h2>" +
-          '<p class="role">' + esc(when) + "</p>" +
-          "<ul>" + bullets + "</ul>" +
-          film +
-          who +
-        "</article>"
+        '<div class="reveal"><article class="card glow tilt">' +
+          '<header class="xp-head">' +
+            "<h3>" + esc(item.school) + "</h3>" +
+            '<p class="xp-meta">' + esc(item.time) + "</p>" +
+          "</header>" +
+          '<p class="edu-detail">' + esc(item.detail) + "</p>" +
+        "</article></div>"
       );
     }).join("");
   }
 
-  function contactBits() {
-    return [
-      data.location,
-      data.phone,
-      data.email,
-      data.siteLabel
-    ];
+  function referencesBlock() {
+    const rows = data.references.filter(function (person) { return person.name; }).map(function (person) {
+      return (
+        '<div class="ref-row reveal glow">' +
+          "<h3>" + esc(person.name) + "</h3>" +
+          "<p>" + referenceContact(person) + "</p>" +
+        "</div>"
+      );
+    }).join("");
+    return (
+      '<div class="ref-table" data-stagger="60">' +
+        '<div class="table-head reveal"><span>' + esc(data.referencesHead[0]) + "</span><span>" + esc(data.referencesHead[1]) + "</span></div>" +
+        rows +
+      "</div>"
+    );
+  }
+
+  function scene(id, label, index, title, body) {
+    return (
+      '<section class="scene" data-title="' + esc(label) + '" id="' + id + '">' +
+        '<div class="scene-body">' + head(index, title) + body + "</div>" +
+      "</section>"
+    );
   }
 
   function renderScreen() {
-    const lanes = data.lanes.map(function (lane) {
-      const points = lane.points.map(function (point) {
-        return "<li>" + esc(point) + "</li>";
-      }).join("");
-      return (
-        '<article class="lane" style="--i:' + lane.index + '">' +
-          '<p class="lane-index">' + esc(lane.index) + "</p>" +
-          "<h3>" + esc(lane.title) + "</h3>" +
-          '<p class="lane-kicker">' + esc(lane.kicker) + "</p>" +
-          "<p>" + esc(lane.body) + "</p>" +
-          "<ul>" + points + "</ul>" +
-        "</article>"
-      );
-    }).join("");
-
-    const credits = data.credits.map(function (credit) {
-      return (
-        "<li><strong>" + esc(credit.name) + "</strong><span>" + esc(credit.detail) + "</span></li>"
-      );
-    }).join("");
-
-    const tools = data.tools.map(function (tool) {
-      return "<li>" + esc(tool) + "</li>";
-    }).join("");
-
-    const education = (data.education || []).map(function (item) {
-      const when = [item.credential, item.time].filter(Boolean).join(" · ");
-      return "<li><strong>" + esc(item.school) + "</strong><span>" + esc(when) + "</span></li>";
-    }).join("");
-
-    const practice = data.practice.bullets.map(function (bullet) {
-      return "<li>" + esc(bullet) + "</li>";
-    }).join("");
+    const summary = data.summary.split(" ").map(function (word) {
+      return '<span class="w">' + esc(word) + "</span>";
+    }).join(" ");
 
     return (
+      '<div class="curtain screen-only" aria-hidden="true"><i></i><i></i></div>' +
+      '<div class="aura screen-only" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<header class="topbar screen-only">' +
         '<a class="brand" href="/">' +
           '<img src="/assets/cinema_samurai_logo_nav.webp?v=4" alt="" width="36" height="32">' +
@@ -176,132 +234,78 @@
         '<section class="scene scene-open" data-title="Open" id="open">' +
           '<div class="scene-sticky">' +
             '<div class="open-copy">' +
-              '<p class="eyebrow">Resume · Optimus</p>' +
-              "<h1>" + esc(data.name) + "</h1>" +
-              "<p class=\"lede\">" + esc(data.headline) + "</p>" +
-              '<p class="meta">' + contactBits().map(esc).join(" · ") + "</p>" +
-              '<button type="button" class="pdf-btn pdf-btn-lg" data-download>Download PDF</button>' +
+              '<p class="eyebrow rise">Resume</p>' +
+              nameMarkup(data.name) +
+              '<p class="lede rise">' + data.titles.map(esc).join(pipe) + "</p>" +
+              '<p class="meta rise">' + contactLine() + "</p>" +
+              '<p class="rise"><button type="button" class="pdf-btn pdf-btn-lg pdf-btn-pulse" data-download>Download PDF</button></p>' +
               '<p class="pdf-status" data-pdf-status role="status"></p>' +
             "</div>" +
             '<figure class="open-still">' +
-              '<img src="/assets/about/about-waterfall.webp" alt="Daniel Kelly Brown filming on location with a cinema camera" width="1500" height="1001">' +
-              "<figcaption>On location, with the camera and the rig.</figcaption>" +
-            "</figure>" +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-practice" data-title="Practice" id="practice">' +
-          '<div class="scene-sticky">' +
-            '<div class="chapter-kicker"><span>02</span> Practice</div>' +
-            "<blockquote>“" + esc(data.quote) + "”</blockquote>" +
-            data.summary.map(function (paragraph) {
-              return "<p class=\"measure\">" + esc(paragraph) + "</p>";
-            }).join("") +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-lanes" data-title="Fit" id="fit">' +
-          '<div class="scene-sticky scene-sticky-top">' +
-            '<div class="chapter-kicker"><span>03</span> Where it fits Optimus</div>' +
-            '<p class="target">' + esc(data.target) + "</p>" +
-            '<div class="lane-grid">' + lanes + "</div>" +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-chapters" data-title="Work" id="work">' +
-          '<div class="scene-sticky scene-sticky-top">' +
-            '<div class="chapter-kicker"><span>04</span> Work</div>' +
-            '<div class="proof-grid">' + chaptersBlock(data) + "</div>" +
-            fieldStrip(data) +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-proof" data-title="Proof" id="proof">' +
-          '<div class="scene-sticky scene-sticky-top">' +
-            '<div class="chapter-kicker"><span>05</span> Proof</div>' +
-            '<div class="proof-grid">' +
-              "<article>" +
-                "<h2>" + esc(data.practice.org) + "</h2>" +
-                "<p class=\"role\">" + esc(data.practice.role) + " · " + esc(data.practice.place) + " · " + esc(data.practice.time) + "</p>" +
-                "<ul>" + practice + "</ul>" +
-              "</article>" +
-              "<article>" +
-                "<h2>Selected credits</h2>" +
-                "<ul class=\"credits\">" + credits + "</ul>" +
-              "</article>" +
-            "</div>" +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-proof" data-title="Education" id="education">' +
-          '<div class="scene-sticky scene-sticky-top">' +
-            '<div class="chapter-kicker"><span>06</span> Education</div>' +
-            '<ul class="credits">' + education + "</ul>" +
-          "</div>" +
-        "</section>" +
-        '<section class="scene scene-systems" data-title="Systems" id="systems">' +
-          '<div class="scene-sticky">' +
-            '<div class="split">' +
-              "<div>" +
-                '<div class="chapter-kicker"><span>07</span> Systems he runs</div>' +
-                "<ul class=\"tools\">" + tools + "</ul>" +
+              '<div class="open-frame">' +
+                '<img src="' + esc(data.hero.src) + '" alt="' + esc(data.hero.alt) + '" width="1500" height="1001">' +
               "</div>" +
-              "<aside>" +
-                '<p class="eyebrow">With machines</p>' +
-                "<p>" + esc(data.stance) + "</p>" +
-              "</aside>" +
-            "</div>" +
+            "</figure>" +
+            '<span class="scroll-cue" aria-hidden="true"></span>' +
           "</div>" +
         "</section>" +
-        '<section class="scene scene-close" data-title="File" id="file">' +
-          '<div class="scene-sticky">' +
-            '<div class="chapter-kicker"><span>08</span> The file</div>' +
-            "<h2>A PDF a recruiter can keep.</h2>" +
-            "<p class=\"measure\">The page is the walk-through. The download is a two-page letter resume built from the same words.</p>" +
-            '<button type="button" class="pdf-btn pdf-btn-lg" data-download>Download PDF</button>' +
-            referenceBlock(data) +
-            '<ul class="close-links">' +
-              "<li><a href=\"" + esc(data.phoneHref) + "\">" + esc(data.phone) + "</a></li>" +
-              "<li><a href=\"mailto:" + esc(data.email) + "\">" + esc(data.email) + "</a></li>" +
-              "<li><a href=\"" + esc(data.site) + "\">" + esc(data.siteLabel) + "</a></li>" +
-              "<li><a href=\"" + esc(data.youtube) + "\">YouTube</a></li>" +
-            "</ul>" +
-          "</div>" +
-        "</section>" +
+        ticker(false) +
+        scene("summary", "Summary", 2, data.summaryTitle, '<p class="summary">' + summary + "</p>") +
+        scene("skills", "Skills", 3, data.skillsTitle, skillsBlock()) +
+        scene("roster", "Roster", 4, data.rosterTitle, '<div class="roster">' + rosterBlock() + "</div>") +
+        scene("experience", "Experience", 5, data.experienceTitle, experienceBlock() + fieldStrip()) +
+        ticker(true) +
+        scene("credits", "Credits", 6, data.creditsTitle, creditsBlock()) +
+        scene("education", "Education", 7, data.educationTitle, educationBlock()) +
+        scene(
+          "references",
+          "References",
+          8,
+          data.referencesTitle,
+          referencesBlock() +
+            '<p class="close-cta reveal"><button type="button" class="pdf-btn pdf-btn-lg" data-download>Download PDF</button></p>' +
+            '<p class="pdf-status" data-pdf-status role="status"></p>'
+        ) +
       "</main>"
     );
   }
 
+  /* Plain version for the browser's own print dialog. */
   function renderPrint() {
-    const lanes = data.lanes.map(function (lane) {
-      const points = lane.points.map(function (point) {
-        return "<li>" + esc(point) + "</li>";
-      }).join("");
-      return "<h3>" + esc(lane.title) + " — " + esc(lane.kicker) + "</h3><p>" + esc(lane.body) + "</p><ul>" + points + "</ul>";
-    }).join("");
-    const credits = data.credits.map(function (credit) {
-      return "<li><strong>" + esc(credit.name) + ".</strong> " + esc(credit.detail) + "</li>";
-    }).join("");
     return (
       "<article>" +
         "<h1>" + esc(data.name) + "</h1>" +
-        "<p>" + esc(data.headline) + "</p>" +
-        "<p>" + esc(data.location) + " · " + esc(data.phone) + " · " + esc(data.email) + " · " + esc(data.siteLabel) + "</p>" +
-        "<h2>Target</h2><p>" + esc(data.target) + "</p>" +
-        "<h2>Profile</h2>" + data.summary.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
-        "<h2>Where the work fits</h2>" + lanes +
-        "<h2>Work</h2>" + (data.chapters || []).map(function (chapter) {
-          const when = [chapter.role, chapter.time].filter(Boolean).join(", ");
-          const bullets = chapter.bullets.map(function (bullet) { return "<li>" + esc(bullet) + "</li>"; }).join("");
-          const who = chapter.reference && chapter.reference.name ? "<p>Reference: " + esc(referencePlain(chapter.reference)) + "</p>" : "";
-          const film = filmMarkup(chapter, true);
-          return "<h3>" + esc(chapter.org) + "</h3><p>" + esc(when) + "</p><ul>" + bullets + "</ul>" + film + who;
+        "<p><strong>" + data.titles.map(esc).join(" | ") + "</strong></p>" +
+        "<p>" + data.contact.map(function (item) { return esc(item.label); }).join(" | ") + "</p>" +
+        "<h2>" + esc(data.summaryTitle) + "</h2><p>" + esc(data.summary) + "</p>" +
+        "<h2>" + esc(data.skillsTitle) + "</h2>" +
+        data.skills.map(function (item) {
+          return "<p><strong>" + esc(item.label) + "</strong> " + rich(item.value) + "</p>";
         }).join("") +
-        "<h2>Practice</h2><p><strong>" + esc(data.practice.org) + "</strong> — " + esc(data.practice.role) + ", " + esc(data.practice.place) + ", " + esc(data.practice.time) + "</p>" +
-        "<ul>" + data.practice.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-        "<h2>Selected credits</h2><ul>" + credits + "</ul>" +
-        "<h2>Education</h2><ul>" + (data.education || []).map(function (item) {
-          const when = [item.credential, item.time].filter(Boolean).join(", ");
-          return "<li><strong>" + esc(item.school) + ".</strong> " + esc(when) + "</li>";
-        }).join("") + "</ul>" +
-        "<h2>Systems</h2><p>" + data.tools.map(esc).join(" · ") + "</p>" +
-        "<h2>How he works with machines</h2><p>" + esc(data.stance) + "</p>" +
-        referencePrint(data) +
+        "<h2>" + esc(data.rosterTitle) + "</h2>" +
+        data.roster.map(function (group) {
+          return "<p><strong>" + esc(group.label) + "</strong> " + esc(group.items) + "</p>";
+        }).join("") +
+        "<h2>" + esc(data.experienceTitle) + "</h2>" +
+        data.experience.map(function (job) {
+          const bullets = job.bullets && job.bullets.length
+            ? "<ul>" + job.bullets.map(function (bullet) { return "<li>" + rich(bullet) + "</li>"; }).join("") + "</ul>"
+            : "";
+          const work = job.work && job.work.length
+            ? "<p>" + esc(data.workLabel) + " " + job.work.map(function (film) { return link(esc(film.label), film.href); }).join(" | ") + "</p>"
+            : "";
+          return "<h3>" + esc(job.role) + ", " + esc(job.org) + " — " + esc(job.meta) + "</h3>" + bullets + work;
+        }).join("") +
+        "<h2>" + esc(data.creditsTitle) + "</h2><ul>" +
+        data.credits.map(function (credit) { return "<li>" + rich(credit) + "</li>"; }).join("") + "</ul>" +
+        "<h2>" + esc(data.educationTitle) + "</h2>" +
+        data.education.map(function (item) {
+          return "<h3>" + esc(item.school) + " — " + esc(item.time) + "</h3><p>" + esc(item.detail) + "</p>";
+        }).join("") +
+        "<h2>" + esc(data.referencesTitle) + "</h2>" +
+        data.references.filter(function (person) { return person.name; }).map(function (person) {
+          return "<p><strong>" + esc(person.name) + "</strong> " + [person.phone, person.email].filter(Boolean).map(esc).join(" · ") + "</p>";
+        }).join("") +
       "</article>"
     );
   }
@@ -309,35 +313,151 @@
   document.getElementById("resume-root").innerHTML = renderScreen();
   document.getElementById("print-root").innerHTML = renderPrint();
 
-  const scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  function all(selector, scope) {
+    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  }
+
+  const scenes = all(".scene");
   const rail = document.querySelector(".rail");
   const progress = document.querySelector(".progress span");
-  const statusNodes = Array.prototype.slice.call(document.querySelectorAll("[data-pdf-status]"));
+  const statusNodes = all("[data-pdf-status]");
+  const openScene = document.getElementById("open");
+  const summaryNode = document.querySelector(".summary");
+  const words = all(".w", summaryNode);
+  const timeline = document.querySelector(".timeline");
+  const parallax = all("[data-parallax]");
+  const tickers = all(".ticker");
+  let litWords = reduced ? words.length : 0;
 
-  rail.innerHTML = scenes.map(function (scene, index) {
-    return '<a href="#' + scene.id + '"><span>' + String(index + 1).padStart(2, "0") + "</span>" + esc(scene.dataset.title) + "</a>";
+  rail.innerHTML = scenes.map(function (item, index) {
+    return '<a href="#' + item.id + '"><span>' + pad(index + 1) + "</span>" + esc(item.dataset.title) + "</a>";
   }).join("");
+
+  /* Order and delay values, set here so no inline style is needed in the markup. */
+  all("[data-n]").forEach(function (node) {
+    node.style.setProperty("--n", node.dataset.n);
+  });
+  all(".rise").forEach(function (node, index) {
+    node.style.setProperty("--d", 700 + index * 130 + "ms");
+  });
+  all("[data-stagger]").forEach(function (group) {
+    const step = Number(group.dataset.stagger) || 80;
+    all(".reveal", group).forEach(function (node, index) {
+      node.style.setProperty("--d", index * step + "ms");
+    });
+  });
+
+  /* Things rise in the first time they come on screen. */
+  const watched = all(".reveal, .watch");
+  if (reduced || !("IntersectionObserver" in window)) {
+    watched.forEach(function (node) { node.classList.add("is-in"); });
+  } else {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.06 });
+    watched.forEach(function (node) { observer.observe(node); });
+  }
 
   function setStatus(message) {
     statusNodes.forEach(function (node) { node.textContent = message; });
   }
 
-  function onScroll() {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    const amount = max > 0 ? window.scrollY / max : 0;
-    progress.style.transform = "scaleX(" + amount + ")";
+  function clamp(value, low, high) {
+    return Math.min(high, Math.max(low, value));
+  }
+
+  let queued = false;
+  let lastY = window.scrollY;
+  let velocity = 0;
+
+  function frame() {
+    queued = false;
+    const vh = window.innerHeight;
+    const max = root.scrollHeight - vh;
+    progress.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
 
     let active = 0;
-    scenes.forEach(function (scene, index) {
-      const rect = scene.getBoundingClientRect();
-      const total = Math.max(scene.offsetHeight - window.innerHeight, 1);
-      const raw = Math.min(1, Math.max(0, -rect.top / total));
-      scene.style.setProperty("--p", reduced ? "1" : String(raw));
-      if (rect.top < window.innerHeight * 0.45) active = index;
+    scenes.forEach(function (item, index) {
+      if (item.getBoundingClientRect().top < vh * 0.45) active = index;
     });
-    Array.prototype.forEach.call(rail.children, function (link, index) {
-      link.classList.toggle("is-active", index === active);
+    Array.prototype.forEach.call(rail.children, function (item, index) {
+      item.classList.toggle("is-active", index === active);
+    });
+
+    if (reduced) return;
+
+    /* The opening scene: how far through its pinned stretch. */
+    const openRect = openScene.getBoundingClientRect();
+    const span = Math.max(openScene.offsetHeight - vh, vh * 0.5);
+    openScene.style.setProperty("--p", clamp(-openRect.top / span, 0, 1).toFixed(3));
+
+    /* The summary lights up word by word as it crosses the screen. */
+    const summaryRect = summaryNode.getBoundingClientRect();
+    const read = clamp((vh * 0.82 - summaryRect.top) / (summaryRect.height + vh * 0.3), 0, 1);
+    const lit = Math.round(read * words.length);
+    if (lit !== litWords) {
+      const from = Math.min(lit, litWords);
+      const to = Math.max(lit, litWords);
+      for (let i = from; i < to; i += 1) words[i].classList.toggle("on", i < lit);
+      litWords = lit;
+    }
+
+    /* The line beside the jobs fills as you read down. */
+    const lineRect = timeline.getBoundingClientRect();
+    timeline.style.setProperty("--fill", clamp((vh * 0.62 - lineRect.top) / lineRect.height, 0, 1).toFixed(3));
+
+    /* Photos and the big numbers drift against the scroll. */
+    parallax.forEach(function (node) {
+      const rect = node.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      const offset = rect.top + rect.height / 2 - vh / 2;
+      node.style.setProperty("--py", (offset * -Number(node.dataset.parallax)).toFixed(1));
+    });
+
+    /* Scroll speed leans the title bands, then settles. */
+    const delta = clamp(window.scrollY - lastY, -70, 70);
+    lastY = window.scrollY;
+    velocity += (delta - velocity) * 0.22;
+    if (Math.abs(velocity) < 0.05) velocity = 0;
+    tickers.forEach(function (node) { node.style.setProperty("--v", velocity.toFixed(2)); });
+    if (velocity !== 0) request();
+  }
+
+  function request() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(frame);
+  }
+
+  /* A light follows the pointer across a card, and the card leans toward it. */
+  if (finePointer && !reduced) {
+    let hot = null;
+    const rest = function (card) {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    };
+    document.addEventListener("pointermove", function (event) {
+      const card = event.target.closest ? event.target.closest(".glow") : null;
+      if (hot && hot !== card) rest(hot);
+      hot = card;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      card.style.setProperty("--mx", x.toFixed(0) + "px");
+      card.style.setProperty("--my", y.toFixed(0) + "px");
+      if (card.classList.contains("tilt")) {
+        card.style.setProperty("--rx", ((y / rect.height - 0.5) * -3.2).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((x / rect.width - 0.5) * 3.6).toFixed(2) + "deg");
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () {
+      if (hot) rest(hot);
+      hot = null;
     });
   }
 
@@ -355,7 +475,7 @@
     }
   });
 
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  frame();
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
 })();
