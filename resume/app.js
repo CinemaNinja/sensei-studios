@@ -152,6 +152,11 @@
       return "<li>" + esc(tool) + "</li>";
     }).join("");
 
+    const education = (data.education || []).map(function (item) {
+      const when = [item.credential, item.time].filter(Boolean).join(" · ");
+      return "<li><strong>" + esc(item.school) + "</strong><span>" + esc(when) + "</span></li>";
+    }).join("");
+
     const practice = data.practice.bullets.map(function (bullet) {
       return "<li>" + esc(bullet) + "</li>";
     }).join("");
@@ -223,11 +228,17 @@
             "</div>" +
           "</div>" +
         "</section>" +
+        '<section class="scene scene-proof" data-title="Education" id="education">' +
+          '<div class="scene-sticky scene-sticky-top">' +
+            '<div class="chapter-kicker"><span>06</span> Education</div>' +
+            '<ul class="credits">' + education + "</ul>" +
+          "</div>" +
+        "</section>" +
         '<section class="scene scene-systems" data-title="Systems" id="systems">' +
           '<div class="scene-sticky">' +
             '<div class="split">' +
               "<div>" +
-                '<div class="chapter-kicker"><span>06</span> Systems he runs</div>' +
+                '<div class="chapter-kicker"><span>07</span> Systems he runs</div>' +
                 "<ul class=\"tools\">" + tools + "</ul>" +
               "</div>" +
               "<aside>" +
@@ -239,7 +250,7 @@
         "</section>" +
         '<section class="scene scene-close" data-title="File" id="file">' +
           '<div class="scene-sticky">' +
-            '<div class="chapter-kicker"><span>07</span> The file</div>' +
+            '<div class="chapter-kicker"><span>08</span> The file</div>' +
             "<h2>A PDF a recruiter can keep.</h2>" +
             "<p class=\"measure\">The page is the walk-through. The download is a two-page letter resume built from the same words.</p>" +
             '<button type="button" class="pdf-btn pdf-btn-lg" data-download>Download PDF</button>' +
@@ -284,6 +295,10 @@
         "<h2>Practice</h2><p><strong>" + esc(data.practice.org) + "</strong> — " + esc(data.practice.role) + ", " + esc(data.practice.place) + ", " + esc(data.practice.time) + "</p>" +
         "<ul>" + data.practice.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
         "<h2>Selected credits</h2><ul>" + credits + "</ul>" +
+        "<h2>Education</h2><ul>" + (data.education || []).map(function (item) {
+          const when = [item.credential, item.time].filter(Boolean).join(", ");
+          return "<li><strong>" + esc(item.school) + ".</strong> " + esc(when) + "</li>";
+        }).join("") + "</ul>" +
         "<h2>Systems</h2><p>" + data.tools.map(esc).join(" · ") + "</p>" +
         "<h2>How he works with machines</h2><p>" + esc(data.stance) + "</p>" +
         referencePrint(data) +

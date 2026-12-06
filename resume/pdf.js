@@ -212,6 +212,16 @@
       layout.y -= 13;
       layout.paragraph(credit.detail, 10, "F1", "0.15 0.16 0.18 rg", 3);
     });
+    if (resume.education && resume.education.length) {
+      layout.heading("Education");
+      resume.education.forEach(function (item) {
+        const when = [item.credential, item.time].filter(Boolean).join("  |  ");
+        layout.need(14);
+        layout.text("F2", 10, M, layout.y - 10, item.school, "0.1 0.11 0.14 rg");
+        layout.y -= 13;
+        if (when) layout.paragraph(when, 10, "F1", "0.15 0.16 0.18 rg", 3);
+      });
+    }
     layout.heading("Systems");
     layout.paragraph(resume.tools.join("  |  "), 10, "F1", "0.12 0.13 0.16 rg", 4);
     layout.heading("How he works with machines");
