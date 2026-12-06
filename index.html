@@ -34,7 +34,8 @@
   <link rel="preload" as="font" href="/assets/fonts/plus-jakarta-sans-700.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/shojumaru-400.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/styles.css?v=62">
+  <link rel="stylesheet" href="/assets/glassen/style.css">
+  <link rel="stylesheet" href="/styles.css?v=63">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -260,6 +261,9 @@
               height="800"
             decoding="async"
           >
+            <div class="hero-logo-glass goop-orb" id="hero-logo-glass" role="group" tabindex="0" aria-label="Cinema Samurai logo in liquid glass. Hover or drag to stretch.">
+              <canvas aria-hidden="true"></canvas>
+            </div>
             <span class="hero-logo-lens" aria-hidden="true"></span>
           </div>
         </div>
@@ -4476,6 +4480,7 @@
   <script src="/sculptures-data.js?v=2" defer></script>
   <script src="/protocol-globe.js?v=2" defer></script>
   <script src="/script.js?v=27" defer></script>
+  <script type="module" src="/assets/hero-logo-glass.js?v=5"></script>
   <script>
     (function () {
       function openAppsSection(updateUrl, focusId) {

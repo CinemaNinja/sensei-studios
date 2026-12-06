@@ -1731,7 +1731,11 @@ details.arsenal-dropdown > summary {
   z-index: 1;
 }
 
-.hero-visual { margin-bottom: 1.25rem; }
+.hero-visual {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 1.25rem;
+}
 
 .hero-logo-mark {
   position: relative;
@@ -1776,7 +1780,63 @@ details.arsenal-dropdown > summary {
   width: clamp(188px, 28vw, 320px);
   height: auto;
   animation: floatMark 7s ease-in-out infinite;
+  transition: opacity 0.35s ease;
 }
+
+.hero-logo-glass.goop-orb {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 110.6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+  margin: 0;
+  opacity: 0;
+  cursor: grab;
+  background: transparent;
+  transition: opacity 0.4s ease;
+}
+
+.hero-logo-glass.goop-orb > canvas {
+  max-width: none;
+  max-height: none;
+}
+
+.hero-logo-glass.goop-orb.dragging {
+  cursor: grab;
+}
+
+.hero-logo-glass.goop-orb.is-user-dragging {
+  cursor: grabbing;
+}
+
+.hero-logo-mark.is-glass {
+  margin-top: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.hero-logo-mark.is-glass .hero-logo-glass {
+  opacity: 1;
+}
+
+.hero-logo-mark.is-glass .hero-samurai-logo {
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+.hero-logo-mark.is-glass .hero-logo-ring {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hero-logo-mark.is-glass .hero-logo-lens {
+  opacity: 0;
+  animation: none;
+}
+
 
 .hero-logo-lens {
   position: absolute;
