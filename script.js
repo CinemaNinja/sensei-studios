@@ -452,6 +452,7 @@ function initPortfolioFilters() {
   const videoGrid = document.getElementById('video-grid');
   const videoCards = document.querySelectorAll('#video-grid .video-card');
   const productSection = document.getElementById('product-animation');
+  const theBuild = document.getElementById('the-build');
   const realEstate = document.getElementById('real-estate');
   const showsEvents = document.getElementById('shows-events');
   const moreTimelapse = document.getElementById('more-timelapse');
@@ -472,6 +473,7 @@ function initPortfolioFilters() {
 
   function filmPathForFilter(filter) {
     if (filter === 'product') return '/film/product-animation';
+    if (filter === 'build') return '/film/the-build';
     if (filter === 'realestate') return '/film/real-estate';
     if (filter === 'events') return '/film/shows-events';
     return '/film';
@@ -495,8 +497,9 @@ function initPortfolioFilters() {
 
     const filter = btn.getAttribute('data-filter');
     const showProduct = filter === 'product';
+    const showBuild = filter === 'build';
     const showRealEstate = filter === 'realestate';
-    const showMain = filter !== 'product' && filter !== 'events' && filter !== 'realestate';
+    const showMain = filter !== 'product' && filter !== 'events' && filter !== 'realestate' && filter !== 'build';
     const showEvents = filter === 'events';
     const showTimelapse = filter === 'reels';
     const showMotionArchive = filter === 'vfx';
@@ -505,6 +508,7 @@ function initPortfolioFilters() {
 
     setBlockVisible(videoGrid, showMain);
     setBlockVisible(productSection, showProduct);
+    setBlockVisible(theBuild, showBuild);
     setBlockVisible(realEstate, showRealEstate);
     setBlockVisible(showsEvents, showEvents);
     setBlockVisible(moreTimelapse, showTimelapse);
@@ -539,6 +543,7 @@ function initPortfolioFilters() {
     if (scroll) {
       const scrollTarget =
         filter === 'product' ? productSection :
+        filter === 'build' ? theBuild :
         filter === 'realestate' ? realEstate :
         filter === 'events' ? showsEvents :
         null;
@@ -626,10 +631,15 @@ function initVideoModal() {
 
   let lastFocus = null;
 
-  function openVideo(type, id, title) {
+  function vimeoPlayerUrl(id, hash) {
+    const privacy = hash ? `&h=${encodeURIComponent(hash)}` : '';
+    return `https://player.vimeo.com/video/${id}?autoplay=1&color=ffa834&title=0&byline=0&portrait=0${privacy}`;
+  }
+
+  function openVideo(type, id, title, hash) {
     let embedUrl = '';
     if (type === 'vimeo') {
-      embedUrl = `https://player.vimeo.com/video/${id}?autoplay=1&color=ffa834&title=0&byline=0&portrait=0`;
+      embedUrl = vimeoPlayerUrl(id, hash);
     } else if (type === 'youtube') {
       embedUrl = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
     } else {
@@ -659,16 +669,16 @@ function initVideoModal() {
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
 
-  function embedInline(card, type, id, title) {
+  function embedInline(card, type, id, title, hash) {
     const wrap = card.querySelector('.video-thumbnail-wrapper');
     if (!wrap) {
-      openVideo(type, id, title);
+      openVideo(type, id, title, hash);
       return;
     }
     senseiTrack('video_play_inline', title || id);
     let embedUrl = '';
     if (type === 'vimeo') {
-      embedUrl = `https://player.vimeo.com/video/${id}?autoplay=1&color=ffa834&title=0&byline=0&portrait=0`;
+      embedUrl = vimeoPlayerUrl(id, hash);
     } else if (type === 'youtube') {
       embedUrl = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
     } else {
@@ -682,9 +692,10 @@ function initVideoModal() {
     const activate = () => {
       const type = card.getAttribute('data-video-type');
       const id = card.getAttribute('data-video-id');
+      const hash = card.getAttribute('data-video-hash') || '';
       const title = card.querySelector('.video-title')?.textContent;
-      if (card.getAttribute('data-inline') === 'true') embedInline(card, type, id, title);
-      else openVideo(type, id, title);
+      if (card.getAttribute('data-inline') === 'true') embedInline(card, type, id, title, hash);
+      else openVideo(type, id, title, hash);
     };
     const playBtn = card.querySelector('.video-play-btn');
     if (playBtn) playBtn.addEventListener('click', (e) => { e.stopPropagation(); activate(); });
@@ -696,7 +707,8 @@ function initVideoModal() {
     openVideo(
       btn.getAttribute('data-video-type'),
       btn.getAttribute('data-video-id'),
-      btn.getAttribute('data-video-title')
+      btn.getAttribute('data-video-title'),
+      btn.getAttribute('data-video-hash') || ''
     );
   });
 
@@ -705,7 +717,8 @@ function initVideoModal() {
       openVideo(
         btn.getAttribute('data-video-type') || 'youtube',
         btn.getAttribute('data-video-id'),
-        btn.getAttribute('data-video-title')
+        btn.getAttribute('data-video-title'),
+        btn.getAttribute('data-video-hash') || ''
       );
     });
   });
@@ -1036,6 +1049,7 @@ const PATH_SECTION = {
 
 const NESTED_PATHS = {
   '/film/product-animation': { target: 'product-animation', filter: 'product' },
+  '/film/the-build': { target: 'the-build', filter: 'build' },
   '/film/real-estate': { target: 'real-estate', filter: 'realestate' },
   '/film/shows-events': { target: 'shows-events', filter: 'events' },
   '/film/arsenal': { target: 'arsenal' },
@@ -1055,6 +1069,7 @@ const SECTION_SHARE_PATH = {
   contact: '/contact',
   arsenal: '/film/arsenal',
   'product-animation': '/film/product-animation',
+  'the-build': '/film/the-build',
   'real-estate': '/film/real-estate',
   'shows-events': '/film/shows-events',
   'protocol-entropy': '/peace-protocol/entropy',

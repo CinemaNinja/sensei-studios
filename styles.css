@@ -4778,6 +4778,26 @@ details.arsenal-dropdown > summary {
   color: inherit;
 }
 
+.build-status {
+  display: inline-block;
+  margin-left: 0.65rem;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgba(255, 177, 66, 0.5);
+  border-radius: var(--radius-full);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold-bright);
+  vertical-align: 0.08em;
+}
+
+#the-build .build-poster {
+  background:
+    linear-gradient(155deg, rgba(255, 168, 52, 0.22), transparent 46%),
+    radial-gradient(circle at 78% 82%, rgba(0, 240, 255, 0.1), transparent 42%),
+    #14161c;
+}
+
+
 .protocol-entropy-body a {
   color: var(--accent-gold);
   text-decoration: underline;
@@ -4823,6 +4843,7 @@ details.arsenal-dropdown > summary {
 }
 
 #product-animation,
+#the-build,
 #real-estate,
 #shows-events,
 #more-timelapse,

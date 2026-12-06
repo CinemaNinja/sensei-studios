@@ -96,6 +96,15 @@ const NESTED_ROUTES = {
     image: '/assets/og-film.jpg?v=2',
     canonical: '/film/product-animation'
   },
+  '/film/the-build': {
+    parent: 'film',
+    title: 'The Build | Sensei Studios',
+    description:
+      'Kiewit video and timelapse by Daniel Kelly Brown. Job sites going up, marked under construction.',
+    image: '/assets/og-film.jpg?v=2',
+    canonical: '/film/the-build',
+    unhide: 'the-build'
+  },
   '/film/real-estate': {
     parent: 'film',
     title: 'Real Estate Video | Sensei Studios',
